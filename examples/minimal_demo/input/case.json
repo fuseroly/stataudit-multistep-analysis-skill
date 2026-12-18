@@ -1,0 +1,11 @@
+{
+  "_notice": "SYNTHETIC INTERFACE EXAMPLE ONLY — not an official case and not real experimental data.",
+  "case_id": "example-synthetic-not-official-001",
+  "question": "In this synthetic example only, is response_time_ms different between the control and intervention groups?",
+  "output_contract": {
+    "primary_p_value": "Two-sided p-value for the primary independent-groups comparison of response_time_ms",
+    "hedges_g": "Bias-corrected standardized mean difference from the primary comparison, oriented as first listed group minus second (control minus intervention here)",
+    "mean_difference_ci": "95% confidence interval for the raw-unit mean difference from that comparison",
+    "interpretation": "Guarded interpretation including direction, magnitude, uncertainty and limitations"
+  }
+}
