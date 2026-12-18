@@ -1,0 +1,2 @@
+# Keep committed text portable across Windows/Linux checkouts.
+* text=auto eol=lf
