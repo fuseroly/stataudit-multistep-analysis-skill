@@ -35,12 +35,13 @@ StatAudit 是为 **Agentic Science Playground 题目 `agent-6aefb2fd`「多步�
 需要 Python ≥3.10、NumPy、SciPy；matplotlib 仅用于画图。本机验证版本记录在 [requirements.txt](requirements.txt)，运行时不需要联网。`SKILL_DIR` 指包含 `SKILL.md` 的目录（平台安装到 `/skills/weekly-skill`）。
 
 ```bash
-python3 "$SKILL_DIR/scripts/statlab.py" --version
-python3 "$SKILL_DIR/scripts/statlab.py" inspect --input /input --out /app/work/inventory.json
-python3 "$SKILL_DIR/scripts/statlab.py" analyze \
+python3 "$SKILL_DIR/scripts/multistep.py" --version
+python3 "$SKILL_DIR/scripts/multistep.py" run \
   --input /input --case /input/case.json --out /app/output --work /app/work \
-  --seed 20250308 --bootstrap 1500
+  --seed 20250308 --bootstrap 1500 --timeout 780
 ```
+
+带检查点的编排器按 `inspect → analyze（导入/审计/计划/诊断/推断/图/报告）→ 可选契约 finalize → validate-output` 执行，并把每阶段命令、耗时、返回码、实际产物哈希写入 `/app/output/pipeline_manifest.json` 与 `/app/work/pipeline_state.json`。中断后用相同参数运行 `multistep.py resume`：只跳过仍然有效且产物齐全的阶段；上游阶段重跑会自动使下游检查点失效。退出码 `0` 表示分析与契约均完成，`3` 表示分析完成但契约仍需复核，`1` 表示失败。需要定点调试时仍可分别调用底层命令。
 
 若实际 `case.json` 带有显式 `analysis_plan`/`analysisPlan`（以及可选 `derive`、`group_order`、`cleaning.duplicate_policy`），`analyze` 会自动编译并执行该计划，`applied_plan.source` 记录来源。若清单未给出计划，不带 `--plan` 的 `analyze` 是**探索性证据筛查**；正式主问题应先读实际题面、字典、设计，再写只含真实列名/操作的 `plan.json`，加 `--plan` 运行。接口模板见 [templates/plan.example.json](templates/plan.example.json)，字段说明与示例见[计划模式](references/plan-schema.md)。
 
@@ -68,6 +69,7 @@ submission/                         # Git 仓库根目录，也是 Skill 提交�
 ├── README.md / README.zh-CN.md     # 英文 / 中文项目文档
 ├── requirements.txt                # 本地验证依赖与可选包
 ├── scripts/
+│   ├── multistep.py                # 带检查点的 inspect→analyze→finalize→validate 编排器
 │   ├── statlab.py                  # CLI、读取、审计台账、图、报告、契约工具
 │   ├── case_adapter.py             # case.json 计划/派生列编译与保守契约映射
 │   └── statcore.py                 # 推断检验、效应量与区间计算
@@ -85,6 +87,7 @@ submission/                         # Git 仓库根目录，也是 Skill 提交�
 ## 验证事实与边界
 
 - **数值交叉核对**：90/90 项通过；与 SciPy、statsmodels 和闭式公式比较统计量、自由度、p 值、区间、效应量、Tukey、Welch ANOVA、OLS 系数/SE/t/p、VIF、Breusch–Pagan。
+- **检查点编排实测**：合成端到端演示四阶段全部通过；再次 `resume` 四个有效检查点全部跳过；删除 `report.md` 后 `resume` 只重跑 `analyze`，随后自动使 `finalize`、`validate` 失效并重跑，最终恢复契约有效。
 - **清单适配测试**：6/6 项通过；覆盖 `analysis_plan` 别名/嵌套问题单、保守 `derive`（分箱/比值/表达式）、列名大小写与空格解析、显式分组子集与顺序、JSON Schema 必填/可选区分、常见契约字段自动映射与状态枚举，以及未知字段保留待人工映射而不编造。
 - **端到端合成测试**：18 行脏 CSV 的缺失/非法/精确重复/尾部候选审计、默认保留策略、确定性复跑；显式去重 16 行主视图与原始 18 行审计并存；5 个计划操作、SQLite 2 表 + 1 个只读查询 + 1 个故意失败查询的如实记录；纯数值 OLS、内联 JSON、契约回填、错误 case_id 拒绝、常量/过小样本不崩溃且不发明 p 值、无表输入不虚构结果均通过。
 - **规模冒烟**：公开 Iris（150×5）、Wine（178×14，补公开列名）、Concrete（1030×9）工程测试无分析错误；Wine 单文件、默认 1500 次 bootstrap 的 13 个分组分析与 12 张图在本机约 17 秒完成；Concrete 的探索 OLS 成功给出 8 个预测项、R²≈0.6155。它们是工程观察，不是官方得分。
