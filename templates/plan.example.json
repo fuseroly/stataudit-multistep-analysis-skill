@@ -1,0 +1,21 @@
+{
+  "_comment": "INTERFACE EXAMPLE ONLY. Replace placeholder column names with actual columns from the input. Do not submit this as an analysis result.",
+  "seed": 20250308,
+  "bootstrap": 1500,
+  "alpha": 0.05,
+  "cleaning": {
+    "duplicate_policy": "retain",
+    "outlier_policy": "flag_and_retain"
+  },
+  "analyses": [
+    {
+      "id": "primary_groups",
+      "type": "group_comparison",
+      "dataset": "data.csv",
+      "outcome": "ACTUAL_OUTCOME_COLUMN",
+      "group": "ACTUAL_GROUP_COLUMN",
+      "method": "auto",
+      "question": "COPY_THE_ACTUAL_RESEARCH_QUESTION"
+    }
+  ]
+}
