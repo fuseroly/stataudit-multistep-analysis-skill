@@ -35,13 +35,14 @@ See [SKILL.md](SKILL.md) for the operational playbook and [references/methods.md
 Requirements: Python ≥3.10, NumPy and SciPy; matplotlib only for figures. Locally validated versions are in [requirements.txt](requirements.txt). No runtime network access is required. Set `SKILL_DIR` to this repository root (the evaluator installs the same content under `/skills/weekly-skill`).
 
 ```bash
-python3 "$SKILL_DIR/scripts/statlab.py" --version
-python3 "$SKILL_DIR/scripts/statlab.py" inspect --input /input --out /app/work/inventory.json
-python3 "$SKILL_DIR/scripts/statlab.py" analyze \
+python3 "$SKILL_DIR/scripts/multistep.py" --version
+python3 "$SKILL_DIR/scripts/multistep.py" run \
   --input /input --case /input/case.json \
   --out /app/output --work /app/work \
-  --seed 20250308 --bootstrap 1500
+  --seed 20250308 --bootstrap 1500 --timeout 780
 ```
+
+The checkpointed runner executes `inspect` → `analyze` (import/audit/plan/diagnostics/inference/figures/report) → optional contract `finalize` → `validate-output`, recording each stage in `/app/output/pipeline_manifest.json` and `/app/work/pipeline_state.json`. Use `multistep.py resume` with the same arguments after an interruption: only valid completed checkpoints are skipped; re-running an upstream stage invalidates downstream checkpoints. Exit `0` means contract valid, `3` means analysis finished but contract needs review, `1` means failure. The lower-level commands remain available for targeted debugging.
 
 If the actual `case.json` carries `analysis_plan`/`analysisPlan` (with optional `derive`, `group_order`, and `cleaning.duplicate_policy`), `analyze` compiles and runs that explicit plan automatically; `applied_plan.source` records this. With no supplied plan, `analyze` is an **exploratory evidence screen**. For confirmatory questions not stated in the manifest, inspect the actual files, write a plan that names real columns/design, and rerun with `--plan /app/work/plan.json`. A synthetic template is [templates/plan.example.json](templates/plan.example.json); full schema and examples are in [references/plan-schema.md](references/plan-schema.md).
 
@@ -71,6 +72,7 @@ submission/                         # Git repository root and Skill submission r
 ├── README.md / README.zh-CN.md     # English / Chinese project documentation
 ├── requirements.txt                # validated dependency versions and optional packages
 ├── scripts/
+│   ├── multistep.py                # checkpointed chain runner: inspect→analyze→finalize→validate
 │   ├── statlab.py                  # CLI, readers, audit ledger, plots, report, contract tools
 │   ├── case_adapter.py             # case.json plan/derive compiler and conservative contract mapper
 │   └── statcore.py                 # numerical inference and effect/interval calculations
@@ -88,6 +90,7 @@ Developer validation scripts, public-data smoke runs and generated runtime artif
 ## Verification and known boundaries
 
 - **Numerical checks:** 90/90 passed against SciPy/statsmodels/closed-form references (test, df, p, intervals, effect sizes, Tukey, Welch ANOVA, OLS inference, VIF, Breusch–Pagan).
+- **Checkpointed orchestration check:** synthetic end-to-end demo completed all four stages; a second `resume` skipped all four valid checkpoints; after deleting `report.md`, `resume` re-ran only `analyze` and then invalidated/re-ran `finalize` and `validate`, restoring the validated contract.
 - **Manifest adapter checks:** 6/6 passed for `analysis_plan` aliases/nested questions, conservative `derive` (bin/ratio/expression), case/space-insensitive column resolution, explicit subset/group order, JSON-Schema required-vs-optional handling, contract auto-mapping/status enum, and leaving an unknown field unresolved rather than fabricating it.
 - **End-to-end synthetic checks:** dirty CSV audit/determinism, explicit dedup ledger, five planned operations, SQLite tables + read-only query + failed-query logging, numeric OLS, inline JSON, contract round-trip/wrong-case rejection, degenerate inputs and missing-table honesty all passed.
 - **Scale smoke:** public-shape Iris/Wine/Concrete runs completed without analysis errors; Wine 178×14 with default bootstrap produced 13 group analyses and 12 figures in about 17 seconds on the local machine. These are engineering observations, not official scores.
