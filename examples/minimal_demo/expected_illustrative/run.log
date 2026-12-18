@@ -1,0 +1,9 @@
+StatAudit 1.0.0 | schema stataudit.result/v1
+Input: examples\minimal_demo\input
+Output: examples\minimal_demo\expected_illustrative
+Mode: auto_exploratory
+Manifest: examples\minimal_demo\input\case.json sha256=61944bc7ee17af162e39c1049a3826dd7f3bb13de9c429fb46607ec103c70f94
+Settings: alpha=0.05 bootstrap=1500 seed=20250308 duplicate_policy=retain outlier_policy=flag_and_retain
+Discovered datasets: 1
+Output contract: required=4 auto_mapped=3 unresolved=1
+Completed: status=ok datasets=1 results=3 artifacts=8
