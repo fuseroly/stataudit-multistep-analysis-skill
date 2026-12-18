@@ -1,0 +1,2680 @@
+{
+  "schema_version": "stataudit.result/v1",
+  "tool": {
+    "name": "StatAudit",
+    "version": "1.0.0",
+    "schema": "stataudit.result/v1"
+  },
+  "case_id": "example-synthetic-not-official-001",
+  "status": "ok",
+  "status_reasons": [],
+  "question_from_manifest": "In this synthetic example only, is response_time_ms different between the control and intervention groups?",
+  "analysis_mode": "auto_exploratory",
+  "settings": {
+    "alpha": 0.05,
+    "bootstrap": 1500,
+    "seed": 20250308,
+    "ci_level": 0.95,
+    "duplicate_policy": "retain",
+    "outlier_policy": "flag_and_retain"
+  },
+  "environment": {
+    "python": "3.15.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "statsmodels": "0.15.0"
+  },
+  "sources": [
+    {
+      "path": "examples\\minimal_demo\\input\\example_study.csv",
+      "relative_path": "example_study.csv",
+      "format": "csv",
+      "sha256": "d161728f043b156edfbdcdc6f2be06289f4d7a5dd4f9654fe9a1951380426cdb",
+      "encoding": "utf-8-sig",
+      "delimiter": ",",
+      "header_inferred": true,
+      "synthetic_column_names": false,
+      "dataset_id": "ds_example_study_d161728f"
+    },
+    {
+      "kind": "manifest",
+      "path": "examples\\minimal_demo\\input\\case.json",
+      "sha256": "61944bc7ee17af162e39c1049a3826dd7f3bb13de9c429fb46607ec103c70f94"
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "ds_example_study_d161728f",
+      "label": "example_study.csv",
+      "source": {
+        "path": "examples\\minimal_demo\\input\\example_study.csv",
+        "relative_path": "example_study.csv",
+        "format": "csv",
+        "sha256": "d161728f043b156edfbdcdc6f2be06289f4d7a5dd4f9654fe9a1951380426cdb",
+        "encoding": "utf-8-sig",
+        "delimiter": ",",
+        "header_inferred": true,
+        "synthetic_column_names": false
+      },
+      "schema": [
+        {
+          "name": "subject_id",
+          "role": "identifier",
+          "unit": "not specified",
+          "n_total": 18,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_nonmissing": 18,
+          "n_numeric_valid": 0,
+          "n_numeric_invalid": 0,
+          "unique_nonmissing": 18,
+          "invalid_numeric_examples": [],
+          "missing_row_ids_first20": []
+        },
+        {
+          "name": "group",
+          "role": "categorical",
+          "unit": "not specified",
+          "n_total": 18,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_nonmissing": 18,
+          "n_numeric_valid": 0,
+          "n_numeric_invalid": 0,
+          "unique_nonmissing": 2,
+          "invalid_numeric_examples": [],
+          "missing_row_ids_first20": []
+        },
+        {
+          "name": "response_time_ms",
+          "role": "numeric",
+          "unit": "not specified",
+          "n_total": 18,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_nonmissing": 18,
+          "n_numeric_valid": 18,
+          "n_numeric_invalid": 0,
+          "unique_nonmissing": 18,
+          "invalid_numeric_examples": [],
+          "missing_row_ids_first20": []
+        },
+        {
+          "name": "baseline_score",
+          "role": "numeric",
+          "unit": "not specified",
+          "n_total": 18,
+          "n_missing": 0,
+          "missing_pct": 0.0,
+          "n_nonmissing": 18,
+          "n_numeric_valid": 18,
+          "n_numeric_invalid": 0,
+          "unique_nonmissing": 18,
+          "invalid_numeric_examples": [],
+          "missing_row_ids_first20": []
+        }
+      ],
+      "audit": {
+        "n_rows": 18,
+        "n_columns": 4,
+        "rows_complete_for_raw_missing_tokens": 18,
+        "rows_with_any_missing": 0,
+        "row_missing_pct": 0.0,
+        "complete_row_analysis_note": "Analyses use available valid values per stated variable(s); n_used is reported for every result. No global zero-fill or silent row deletion is performed.",
+        "missing_mechanism": "Cannot be identified from observed values alone; MCAR/MAR/MNAR is not assumed. Consult provenance or collect missingness context.",
+        "duplicates": {
+          "definition": "Exact equality of normalized text representations across every input column.",
+          "policy": "Retain all records and flag exact duplicates by default. Identical measurements can be genuine distinct observations; only a validated key or explicit plan policy can justify deletion.",
+          "n_duplicate_groups": 0,
+          "n_extra_duplicate_rows": 0,
+          "groups_row_ids_first200": []
+        },
+        "per_column": [
+          {
+            "name": "subject_id",
+            "role": "identifier",
+            "n_missing": 0,
+            "missing_pct": 0.0,
+            "missing_row_ids_first50": [],
+            "invalid_numeric_count": 0,
+            "invalid_numeric_row_ids_first50": []
+          },
+          {
+            "name": "group",
+            "role": "categorical",
+            "n_missing": 0,
+            "missing_pct": 0.0,
+            "missing_row_ids_first50": [],
+            "invalid_numeric_count": 0,
+            "invalid_numeric_row_ids_first50": []
+          },
+          {
+            "name": "response_time_ms",
+            "role": "numeric",
+            "n_missing": 0,
+            "missing_pct": 0.0,
+            "missing_row_ids_first50": [],
+            "invalid_numeric_count": 0,
+            "invalid_numeric_row_ids_first50": []
+          },
+          {
+            "name": "baseline_score",
+            "role": "numeric",
+            "n_missing": 0,
+            "missing_pct": 0.0,
+            "missing_row_ids_first50": [],
+            "invalid_numeric_count": 0,
+            "invalid_numeric_row_ids_first50": []
+          }
+        ],
+        "outlier_candidates": [
+          {
+            "column": "response_time_ms",
+            "n_valid_numeric": 18,
+            "method": "Tukey 1.5*IQR and 3*IQR fences plus modified z > 3.5 (MAD)",
+            "q1": 173.5,
+            "q3": 187.25,
+            "iqr": 13.75,
+            "lower_fence_1_5": 152.875,
+            "upper_fence_1_5": 207.875,
+            "lower_fence_3": 132.25,
+            "upper_fence_3": 228.5,
+            "mad_raw": 7.5,
+            "n_outside_1_5_iqr": 0,
+            "n_outside_3_iqr": 0,
+            "n_modified_z_gt_3_5": 0,
+            "outside_1_5_iqr_row_ids_first50": [],
+            "modified_z_row_ids_first50": [],
+            "handling": "Flag and retain; tail observations are not presumed to be measurement errors. Statistical sensitivity is reported through alternative methods."
+          },
+          {
+            "column": "baseline_score",
+            "n_valid_numeric": 18,
+            "method": "Tukey 1.5*IQR and 3*IQR fences plus modified z > 3.5 (MAD)",
+            "q1": 49.225,
+            "q3": 52.375,
+            "iqr": 3.1499999999999986,
+            "lower_fence_1_5": 44.5,
+            "upper_fence_1_5": 57.099999999999994,
+            "lower_fence_3": 39.775000000000006,
+            "upper_fence_3": 61.824999999999996,
+            "mad_raw": 1.6499999999999986,
+            "n_outside_1_5_iqr": 0,
+            "n_outside_3_iqr": 0,
+            "n_modified_z_gt_3_5": 0,
+            "outside_1_5_iqr_row_ids_first50": [],
+            "modified_z_row_ids_first50": [],
+            "handling": "Flag and retain; tail observations are not presumed to be measurement errors. Statistical sensitivity is reported through alternative methods."
+          }
+        ],
+        "unit_warning": "Units come only from supplied metadata; 'not specified' is unresolved and must not be guessed from magnitude."
+      },
+      "cleaning_ledger": [],
+      "rows_in_primary_view": 18,
+      "mode": "auto_exploratory",
+      "descriptive": {
+        "numeric": [
+          {
+            "column": "response_time_ms",
+            "unit": "not specified",
+            "n_invalid_numeric_excluded": 0,
+            "n": 18,
+            "sum": 3251.0,
+            "mean": 180.61111111111111,
+            "sd_sample": 10.415705838039742,
+            "sem": 2.455005409640738,
+            "min": 164.0,
+            "q1": 173.5,
+            "median": 179.5,
+            "q3": 187.25,
+            "max": 201.0,
+            "iqr": 13.75,
+            "range": 37.0,
+            "skewness_sample": 0.4313725003916538,
+            "excess_kurtosis_sample": -0.535283498925311,
+            "mad_raw": 7.5,
+            "mad_scaled_normal": 11.119499999999999,
+            "mean_ci": {
+              "level": 0.95,
+              "low": 175.43150245418602,
+              "high": 185.7907197680362,
+              "method": "Student-t mean interval"
+            },
+            "cv": 0.05766924179782078
+          },
+          {
+            "column": "baseline_score",
+            "unit": "not specified",
+            "n_invalid_numeric_excluded": 0,
+            "n": 18,
+            "sum": 914.6,
+            "mean": 50.81111111111111,
+            "sd_sample": 2.244179108110813,
+            "sem": 0.5289580885141114,
+            "min": 46.7,
+            "q1": 49.225,
+            "median": 50.7,
+            "q3": 52.375,
+            "max": 55.0,
+            "iqr": 3.1499999999999986,
+            "range": 8.299999999999997,
+            "skewness_sample": 0.09101128017882526,
+            "excess_kurtosis_sample": -0.5265744642069743,
+            "mad_raw": 1.6499999999999986,
+            "mad_scaled_normal": 2.4462899999999976,
+            "mean_ci": {
+              "level": 0.95,
+              "low": 49.6951070959431,
+              "high": 51.92711512627912,
+              "method": "Student-t mean interval"
+            },
+            "cv": 0.04416709375245423
+          }
+        ],
+        "categorical": [
+          {
+            "column": "group",
+            "n_nonmissing": 18,
+            "n_missing": 0,
+            "unique_observed": 2,
+            "frequencies": [
+              {
+                "level": "control",
+                "count": 9,
+                "percent_nonmissing": 50.0
+              },
+              {
+                "level": "intervention",
+                "count": 9,
+                "percent_nonmissing": 50.0
+              }
+            ]
+          }
+        ]
+      },
+      "results": [
+        {
+          "id": "group__response_time_ms__by__group",
+          "type": "group_comparison",
+          "dataset_id": "ds_example_study_d161728f",
+          "outcome": "response_time_ms",
+          "group": "group",
+          "question": "Is response_time_ms distributed differently across levels of group?",
+          "unit": "not specified",
+          "alpha": 0.05,
+          "groups": [
+            {
+              "group": "control",
+              "unit": "not specified",
+              "n": 9,
+              "sum": 1693.0,
+              "mean": 188.11111111111111,
+              "sd_sample": 8.462334849857402,
+              "sem": 2.820778283285801,
+              "min": 176.0,
+              "q1": 182.0,
+              "median": 188.0,
+              "q3": 195.0,
+              "max": 201.0,
+              "iqr": 13.0,
+              "range": 25.0,
+              "skewness_sample": 0.1023761865856662,
+              "excess_kurtosis_sample": -1.1241233613228918,
+              "mad_raw": 7.0,
+              "mad_scaled_normal": 10.3782,
+              "mean_ci": {
+                "level": 0.95,
+                "low": 181.60638472535996,
+                "high": 194.61583749686227,
+                "method": "Student-t mean interval"
+              },
+              "cv": 0.04498583204295134,
+              "n_excluded_outcome_missing": 0,
+              "n_excluded_outcome_invalid": 0
+            },
+            {
+              "group": "intervention",
+              "unit": "not specified",
+              "n": 9,
+              "sum": 1558.0,
+              "mean": 173.11111111111111,
+              "sd_sample": 5.688682721958671,
+              "sem": 1.8962275739862235,
+              "min": 164.0,
+              "q1": 169.0,
+              "median": 173.0,
+              "q3": 177.0,
+              "max": 181.0,
+              "iqr": 8.0,
+              "range": 17.0,
+              "skewness_sample": -0.07447531933143417,
+              "excess_kurtosis_sample": -0.927739636811455,
+              "mad_raw": 4.0,
+              "mad_scaled_normal": 5.9304,
+              "mean_ci": {
+                "level": 0.95,
+                "low": 168.73840248421072,
+                "high": 177.4838197380115,
+                "method": "Student-t mean interval"
+              },
+              "cv": 0.03286145346445959,
+              "n_excluded_outcome_missing": 0,
+              "n_excluded_outcome_invalid": 0
+            }
+          ],
+          "n_rows_in_view": 18,
+          "n_used": 18,
+          "n_excluded": {
+            "group_missing_rows": 0,
+            "outcome_missing_rows": 0,
+            "outcome_invalid_numeric_rows": 0,
+            "outcome_missing_within_valid_groups": 0
+          },
+          "exclusions_note": "Available-case analysis for this outcome and grouping only; excluded counts are explicit. Missing outcomes are not zero-filled or imputed.",
+          "status": "ok",
+          "primary": {
+            "method": "Student independent-samples t-test (pooled variance)",
+            "statistic_name": "t",
+            "statistic": 4.413202449954,
+            "df": 16,
+            "p_value": 0.00043515138088151946,
+            "estimates": [
+              {
+                "name": "mean_difference",
+                "symbol": "x_bar_1 - x_bar_2",
+                "estimate": 15.0,
+                "ci": {
+                  "level": 0.95,
+                  "low": 7.794670117920771,
+                  "high": 22.20532988207923,
+                  "method": "pooled-variance Student-t interval"
+                }
+              }
+            ],
+            "effect_sizes": [
+              {
+                "name": "Cohen's d (pooled SD)",
+                "symbol": "d",
+                "estimate": 2.0804035860743726,
+                "direction": "group 1 minus group 2",
+                "ci": {
+                  "level": 0.95,
+                  "low": 0.8919606623436404,
+                  "high": 3.2282275072605047,
+                  "method": "noncentral-t inversion"
+                },
+                "magnitude_heuristic": "large"
+              },
+              {
+                "name": "Hedges' g (small-sample bias corrected)",
+                "symbol": "g",
+                "estimate": 1.9813367486422595,
+                "direction": "group 1 minus group 2",
+                "ci": {
+                  "level": 0.95,
+                  "low": 0.8494863450891812,
+                  "high": 3.074502387867147,
+                  "method": "noncentral-t inversion followed by fixed Hedges J"
+                },
+                "magnitude_heuristic": "large"
+              }
+            ],
+            "method_short": "student_t"
+          },
+          "assumptions": {
+            "normality": {
+              "group_1": {
+                "n": 9,
+                "skewness_sample": 0.1023761865856662,
+                "excess_kurtosis_sample": -1.1241233613228918,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.9726372074186052,
+                "p_value": 0.9162947851168862,
+                "alpha": 0.05,
+                "status": "not_rejected"
+              },
+              "group_2": {
+                "n": 9,
+                "skewness_sample": -0.07447531933143417,
+                "excess_kurtosis_sample": -0.927739636811455,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.9721558583362533,
+                "p_value": 0.9125120516070477,
+                "alpha": 0.05,
+                "status": "not_rejected"
+              }
+            },
+            "variance_homogeneity": {
+              "n_groups_tested": 2,
+              "alpha": 0.05,
+              "levene_median": {
+                "name": "Levene-Brown-Forsythe (median centered)",
+                "statistic": 1.5340364333652925,
+                "p_value": 0.2333719905024062,
+                "status": "not_rejected"
+              },
+              "levene_mean": {
+                "statistic": 1.55241186828456,
+                "p_value": 0.23071587457507498
+              },
+              "fligner_killeen": {
+                "statistic": 1.7687166296194303,
+                "p_value": 0.18354098600141577
+              },
+              "decision": "no_evidence_of_variance_difference"
+            },
+            "independence": "Not testable from the table; requires the study design/provenance. Do not assume independent observations for paired, repeated, clustered or longitudinal data.",
+            "policy": "Auto: materially non-normal small group or |skew|>1.5 -> Mann-Whitney; otherwise Levene p<alpha -> Welch, else Student. Alpha decisions are prespecified and are not selected by optimizing significance."
+          },
+          "method_selection": {
+            "requested": "auto",
+            "primary_short": "student_t",
+            "reason": "No material non-normality was detected under the sample-size/skew rule and equal variances were not rejected; pooled-variance t selected."
+          },
+          "sensitivity": [
+            {
+              "method": "Welch independent-samples t-test (unequal variances)",
+              "statistic_name": "t",
+              "statistic": 4.413202449954,
+              "df": 14.004256489409565,
+              "p_value": 0.0005892318556316833,
+              "estimates": [
+                {
+                  "name": "mean_difference",
+                  "symbol": "x_bar_1 - x_bar_2",
+                  "estimate": 15.0,
+                  "ci": {
+                    "level": 0.95,
+                    "low": 7.710308820883524,
+                    "high": 22.289691179116474,
+                    "method": "Welch-Satterthwaite t interval"
+                  }
+                }
+              ],
+              "effect_sizes": [
+                {
+                  "name": "Cohen's d (pooled SD; descriptive)",
+                  "symbol": "d",
+                  "estimate": 2.0804035860743726,
+                  "direction": "group 1 minus group 2",
+                  "ci": {
+                    "level": 0.95,
+                    "low": 1.357830995485898,
+                    "high": 3.5682663703033306,
+                    "method": "stratified percentile bootstrap for Hedges g, scaled to d by observed J"
+                  },
+                  "magnitude_heuristic": "large"
+                },
+                {
+                  "name": "Hedges' g (bias corrected; Welch design)",
+                  "symbol": "g",
+                  "estimate": 1.9813367486422595,
+                  "direction": "group 1 minus group 2",
+                  "ci": {
+                    "level": 0.95,
+                    "low": 1.2931723766532361,
+                    "high": 3.3983489240984097,
+                    "method": "stratified percentile bootstrap (1500 finite resamples, seed=20250308)"
+                  },
+                  "magnitude_heuristic": "large"
+                }
+              ],
+              "method_short": "welch_t"
+            },
+            {
+              "method": "Mann-Whitney U two-sided rank test",
+              "statistic_name": "U (first group)",
+              "statistic": 76.0,
+              "p_value": 0.0019976900972723025,
+              "estimates": [
+                {
+                  "name": "hodges_lehmann_location_shift",
+                  "symbol": "median(x_i - y_j)",
+                  "estimate": 15.0,
+                  "ci": {
+                    "level": 0.95,
+                    "low": 7.0,
+                    "high": 24.0,
+                    "method": "asymptotic tie-aware Mann-Whitney order-statistic interval"
+                  }
+                },
+                {
+                  "name": "probability_of_superiority",
+                  "symbol": "P(X>Y)+0.5P(X=Y)",
+                  "estimate": 0.9382716049382716,
+                  "ci": null
+                }
+              ],
+              "effect_sizes": [
+                {
+                  "name": "Rank-biserial correlation",
+                  "symbol": "r_rb",
+                  "estimate": 0.8765432098765431,
+                  "direction": "positive means group 1 tends to be larger",
+                  "ci": {
+                    "level": 0.95,
+                    "low": 0.6049382716049383,
+                    "high": 1.0,
+                    "method": "stratified percentile bootstrap (1200 finite resamples, seed=20250309)"
+                  },
+                  "magnitude_heuristic": "large"
+                }
+              ],
+              "method_short": "mann_whitney"
+            }
+          ],
+          "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=4.413, p=0.000435151. Estimated mean difference (control minus intervention) = 15, 95% CI [7.795, 22.21]. Standardized effect: Hedges' g (small-sample bias corrected) = 1.981, 95% CI [0.8495, 3.075] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, reject the null hypothesis. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold.",
+          "plot_suggestion": "Boxplots with jittered individual observations for a small number of independent groups; show n per group and do not imply a causal ordering.",
+          "multiple_testing": {
+            "family": "same dataset/grouping=group: all 2 outcomes screened",
+            "n_tests_in_family": 2,
+            "p_holm": 0.0008703027617630389,
+            "q_bh": 0.0008703027617630389,
+            "note": "Exploratory auto-screening family. Confirmatory planned analyses should pre-specify outcomes; report both raw and multiplicity-adjusted values without selecting a method by significance."
+          }
+        },
+        {
+          "id": "group__baseline_score__by__group",
+          "type": "group_comparison",
+          "dataset_id": "ds_example_study_d161728f",
+          "outcome": "baseline_score",
+          "group": "group",
+          "question": "Is baseline_score distributed differently across levels of group?",
+          "unit": "not specified",
+          "alpha": 0.05,
+          "groups": [
+            {
+              "group": "control",
+              "unit": "not specified",
+              "n": 9,
+              "sum": 464.6,
+              "mean": 51.62222222222223,
+              "sd_sample": 2.29007520497569,
+              "sem": 0.7633584016585634,
+              "min": 47.8,
+              "q1": 50.2,
+              "median": 51.5,
+              "q3": 53.1,
+              "max": 55.0,
+              "iqr": 2.8999999999999986,
+              "range": 7.200000000000003,
+              "skewness_sample": -0.10918158892492692,
+              "excess_kurtosis_sample": -0.5412306635254618,
+              "mad_raw": 1.6000000000000014,
+              "mad_scaled_normal": 2.372160000000002,
+              "mean_ci": {
+                "level": 0.95,
+                "low": 49.86191459135474,
+                "high": 53.382529853089714,
+                "method": "Student-t mean interval"
+              },
+              "cv": 0.04436219725523291,
+              "n_excluded_outcome_missing": 0,
+              "n_excluded_outcome_invalid": 0
+            },
+            {
+              "group": "intervention",
+              "unit": "not specified",
+              "n": 9,
+              "sum": 450.0,
+              "mean": 50.0,
+              "sd_sample": 1.9943670675179126,
+              "sem": 0.6647890225059708,
+              "min": 46.7,
+              "q1": 48.9,
+              "median": 50.1,
+              "q3": 51.0,
+              "max": 53.0,
+              "iqr": 2.1000000000000014,
+              "range": 6.299999999999997,
+              "skewness_sample": -0.019449589203878563,
+              "excess_kurtosis_sample": -0.4351050487311183,
+              "mad_raw": 1.2000000000000028,
+              "mad_scaled_normal": 1.779120000000004,
+              "mean_ci": {
+                "level": 0.95,
+                "low": 48.466993765062895,
+                "high": 51.533006234937105,
+                "method": "Student-t mean interval"
+              },
+              "cv": 0.03988734135035825,
+              "n_excluded_outcome_missing": 0,
+              "n_excluded_outcome_invalid": 0
+            }
+          ],
+          "n_rows_in_view": 18,
+          "n_used": 18,
+          "n_excluded": {
+            "group_missing_rows": 0,
+            "outcome_missing_rows": 0,
+            "outcome_invalid_numeric_rows": 0,
+            "outcome_missing_within_valid_groups": 0
+          },
+          "exclusions_note": "Available-case analysis for this outcome and grouping only; excluded counts are explicit. Missing outcomes are not zero-filled or imputed.",
+          "status": "ok",
+          "primary": {
+            "method": "Student independent-samples t-test (pooled variance)",
+            "statistic_name": "t",
+            "statistic": 1.602582331307302,
+            "df": 16,
+            "p_value": 0.12858259881935089,
+            "estimates": [
+              {
+                "name": "mean_difference",
+                "symbol": "x_bar_1 - x_bar_2",
+                "estimate": 1.6222222222222271,
+                "ci": {
+                  "level": 0.95,
+                  "low": -0.5236628397939374,
+                  "high": 3.7681072842383916,
+                  "method": "pooled-variance Student-t interval"
+                }
+              }
+            ],
+            "effect_sizes": [
+              {
+                "name": "Cohen's d (pooled SD)",
+                "symbol": "d",
+                "estimate": 0.755464555918093,
+                "direction": "group 1 minus group 2",
+                "ci": {
+                  "level": 0.95,
+                  "low": -0.21511917755583285,
+                  "high": 1.7043260990779705,
+                  "method": "noncentral-t inversion"
+                },
+                "magnitude_heuristic": "large"
+              },
+              {
+                "name": "Hedges' g (small-sample bias corrected)",
+                "symbol": "g",
+                "estimate": 0.7194900532553267,
+                "direction": "group 1 minus group 2",
+                "ci": {
+                  "level": 0.95,
+                  "low": -0.20487540719603128,
+                  "high": 1.6231677134075908,
+                  "method": "noncentral-t inversion followed by fixed Hedges J"
+                },
+                "magnitude_heuristic": "large"
+              }
+            ],
+            "method_short": "student_t"
+          },
+          "assumptions": {
+            "normality": {
+              "group_1": {
+                "n": 9,
+                "skewness_sample": -0.10918158892492692,
+                "excess_kurtosis_sample": -0.5412306635254618,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.9878723374895023,
+                "p_value": 0.9924667108403203,
+                "alpha": 0.05,
+                "status": "not_rejected"
+              },
+              "group_2": {
+                "n": 9,
+                "skewness_sample": -0.019449589203878563,
+                "excess_kurtosis_sample": -0.4351050487311183,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.9811310290011278,
+                "p_value": 0.9698391020395214,
+                "alpha": 0.05,
+                "status": "not_rejected"
+              }
+            },
+            "variance_homogeneity": {
+              "n_groups_tested": 2,
+              "alpha": 0.05,
+              "levene_median": {
+                "name": "Levene-Brown-Forsythe (median centered)",
+                "statistic": 0.18129038299466266,
+                "p_value": 0.6759388359447466,
+                "status": "not_rejected"
+              },
+              "levene_mean": {
+                "statistic": 0.19288286344255037,
+                "p_value": 0.6664014512677457
+              },
+              "fligner_killeen": {
+                "statistic": 0.38883231687829917,
+                "p_value": 0.5329138249349764
+              },
+              "decision": "no_evidence_of_variance_difference"
+            },
+            "independence": "Not testable from the table; requires the study design/provenance. Do not assume independent observations for paired, repeated, clustered or longitudinal data.",
+            "policy": "Auto: materially non-normal small group or |skew|>1.5 -> Mann-Whitney; otherwise Levene p<alpha -> Welch, else Student. Alpha decisions are prespecified and are not selected by optimizing significance."
+          },
+          "method_selection": {
+            "requested": "auto",
+            "primary_short": "student_t",
+            "reason": "No material non-normality was detected under the sample-size/skew rule and equal variances were not rejected; pooled-variance t selected."
+          },
+          "sensitivity": [
+            {
+              "method": "Welch independent-samples t-test (unequal variances)",
+              "statistic_name": "t",
+              "statistic": 1.6025823313073018,
+              "df": 15.703605918059598,
+              "p_value": 0.1289477499840753,
+              "estimates": [
+                {
+                  "name": "mean_difference",
+                  "symbol": "x_bar_1 - x_bar_2",
+                  "estimate": 1.6222222222222271,
+                  "ci": {
+                    "level": 0.95,
+                    "low": -0.52695925849924,
+                    "high": 3.771403702943694,
+                    "method": "Welch-Satterthwaite t interval"
+                  }
+                }
+              ],
+              "effect_sizes": [
+                {
+                  "name": "Cohen's d (pooled SD; descriptive)",
+                  "symbol": "d",
+                  "estimate": 0.755464555918093,
+                  "direction": "group 1 minus group 2",
+                  "ci": {
+                    "level": 0.95,
+                    "low": -0.07338997872767104,
+                    "high": 1.9802112847918574,
+                    "method": "stratified percentile bootstrap for Hedges g, scaled to d by observed J"
+                  },
+                  "magnitude_heuristic": "large"
+                },
+                {
+                  "name": "Hedges' g (bias corrected; Welch design)",
+                  "symbol": "g",
+                  "estimate": 0.7194900532553267,
+                  "direction": "group 1 minus group 2",
+                  "ci": {
+                    "level": 0.95,
+                    "low": -0.06989521783587718,
+                    "high": 1.8859155093255784,
+                    "method": "stratified percentile bootstrap (1500 finite resamples, seed=20250379)"
+                  },
+                  "magnitude_heuristic": "large"
+                }
+              ],
+              "method_short": "welch_t"
+            },
+            {
+              "method": "Mann-Whitney U two-sided rank test",
+              "statistic_name": "U (first group)",
+              "statistic": 57.0,
+              "p_value": 0.1577043874630777,
+              "estimates": [
+                {
+                  "name": "hodges_lehmann_location_shift",
+                  "symbol": "median(x_i - y_j)",
+                  "estimate": 1.7999999999999972,
+                  "ci": {
+                    "level": 0.95,
+                    "low": -0.7999999999999972,
+                    "high": 4.0,
+                    "method": "asymptotic tie-aware Mann-Whitney order-statistic interval"
+                  }
+                },
+                {
+                  "name": "probability_of_superiority",
+                  "symbol": "P(X>Y)+0.5P(X=Y)",
+                  "estimate": 0.7037037037037037,
+                  "ci": null
+                }
+              ],
+              "effect_sizes": [
+                {
+                  "name": "Rank-biserial correlation",
+                  "symbol": "r_rb",
+                  "estimate": 0.40740740740740744,
+                  "direction": "positive means group 1 tends to be larger",
+                  "ci": {
+                    "level": 0.95,
+                    "low": -0.13580246913580252,
+                    "high": 0.8277777777777743,
+                    "method": "stratified percentile bootstrap (1200 finite resamples, seed=20250380)"
+                  },
+                  "magnitude_heuristic": "moderate"
+                }
+              ],
+              "method_short": "mann_whitney"
+            }
+          ],
+          "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=1.603, p=0.128583. Estimated mean difference (control minus intervention) = 1.622, 95% CI [-0.5237, 3.768]. Standardized effect: Hedges' g (small-sample bias corrected) = 0.7195, 95% CI [-0.2049, 1.623] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, do not reject the null hypothesis; this is not evidence that groups are equivalent. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold.",
+          "plot_suggestion": "Boxplots with jittered individual observations for a small number of independent groups; show n per group and do not imply a causal ordering.",
+          "multiple_testing": {
+            "family": "same dataset/grouping=group: all 2 outcomes screened",
+            "n_tests_in_family": 2,
+            "p_holm": 0.12858259881935089,
+            "q_bh": 0.12858259881935089,
+            "note": "Exploratory auto-screening family. Confirmatory planned analyses should pre-specify outcomes; report both raw and multiplicity-adjusted values without selecting a method by significance."
+          }
+        },
+        {
+          "id": "auto_ols__response_time_ms",
+          "type": "ols_regression",
+          "dataset_id": "ds_example_study_d161728f",
+          "target": "response_time_ms",
+          "predictors": [
+            "baseline_score"
+          ],
+          "question": "Which listed predictors are linearly associated with response_time_ms, conditional on the others?",
+          "alpha": 0.05,
+          "status": "ok",
+          "n_complete": 18,
+          "excluded_rows_by_column": {
+            "response_time_ms": 0,
+            "baseline_score": 0
+          },
+          "coefficients": [
+            {
+              "term": "intercept",
+              "estimate": -29.046706291527965,
+              "std_error": 27.01679669280687,
+              "t_statistic": -1.075135095466797,
+              "df": 16,
+              "p_value": 0.2982605178697385,
+              "ci": {
+                "level": 0.95,
+                "low": -86.31975676859251,
+                "high": 28.226344185536586,
+                "method": "OLS t interval"
+              }
+            },
+            {
+              "term": "baseline_score",
+              "estimate": 4.1262198920265725,
+              "std_error": 0.5312212846838843,
+              "t_statistic": 7.767421997185178,
+              "df": 16,
+              "p_value": 8.114157414170224e-07,
+              "ci": {
+                "level": 0.95,
+                "low": 3.0000810755660834,
+                "high": 5.252358708487062,
+                "method": "OLS t interval"
+              },
+              "q_value_bh_slopes": 8.114157414170224e-07
+            }
+          ],
+          "model": {
+            "r_squared": 0.790391670735217,
+            "adjusted_r_squared": 0.7772911501561681,
+            "overall_F": 60.332844482474556,
+            "df_model": 1,
+            "df_residual": 16,
+            "overall_F_p": 8.114157414068096e-07,
+            "residual_standard_error": 4.9153839098548975,
+            "AIC_not_reported": "Not used for model selection in this confirmatory workflow."
+          },
+          "diagnostics": {
+            "residual_normality": {
+              "n": 18,
+              "skewness_sample": -0.26110399919111515,
+              "excess_kurtosis_sample": -1.1328746418938436,
+              "test": "Shapiro-Wilk",
+              "statistic": 0.9322711151254303,
+              "p_value": 0.21285838522515643,
+              "alpha": 0.05,
+              "status": "not_rejected"
+            },
+            "breusch_pagan": {
+              "LM": 0.40978690618781033,
+              "df": 1,
+              "p_value": 0.5220776831657425
+            },
+            "vif": {
+              "baseline_score": 1.0
+            },
+            "condition_number_standardized_predictors": 1.0
+          },
+          "warnings": [],
+          "interpretation_caution": "Observational linear association, not a causal effect. Coefficients are adjusted for the other listed predictors. Measurement units are the original column units; an intercept may be outside the observed predictor range and need not be meaningful. Do not drop predictors solely to improve R-squared.",
+          "interpretation": "OLS on 18 complete rows explains R^2=0.7904 (adjusted R^2=0.7773); overall F p=8.114e-07. Each slope is the adjusted mean difference in the target per one-unit increase in that predictor, holding the other listed predictors fixed, with a conventional OLS confidence interval. This is observational conditional association, not a causal effect. Review VIF, residual plots, influence diagnostics and missingness before substantive interpretation."
+        }
+      ],
+      "correlations": [
+        {
+          "id": "correlation__response_time_ms__baseline_score",
+          "type": "correlation",
+          "dataset_id": "ds_example_study_d161728f",
+          "variable_x": "response_time_ms",
+          "variable_y": "baseline_score",
+          "question": "Are response_time_ms and baseline_score associated across observations?",
+          "alpha": 0.05,
+          "status": "ok",
+          "n_pairs": 18,
+          "primary": {
+            "method": "Pearson product-moment correlation (two-sided)",
+            "statistic_name": "r",
+            "statistic": 0.88903974643163,
+            "df": 16,
+            "p_value": 8.114157414068122e-07,
+            "effect_sizes": [
+              {
+                "name": "Pearson correlation",
+                "symbol": "r",
+                "estimate": 0.88903974643163,
+                "direction": null,
+                "ci": {
+                  "level": 0.95,
+                  "low": 0.7217390512991201,
+                  "high": 0.9581954271801122,
+                  "method": "Fisher z asymptotic interval"
+                },
+                "magnitude_heuristic": "large"
+              }
+            ],
+            "method_short": "pearson"
+          },
+          "method_selection": {
+            "requested": "auto",
+            "primary_short": "pearson",
+            "reason": "No material non-normality was detected under the sample-size/skew rule; Pearson linear correlation selected, with Spearman as sensitivity."
+          },
+          "both_coefficients": {
+            "pearson": {
+              "r": 0.88903974643163,
+              "p_value": 8.114157414068122e-07,
+              "ci": {
+                "level": 0.95,
+                "low": 0.7217390512991201,
+                "high": 0.9581954271801122,
+                "method": "Fisher z asymptotic"
+              },
+              "q_bh": 8.114157414068122e-07
+            },
+            "spearman": {
+              "rho": 0.87203302373581,
+              "p_value": 2.4017641453772213e-06,
+              "q_bh": 2.4017641453772213e-06
+            }
+          },
+          "assumptions": {
+            "normality_diagnostics": {
+              "x": {
+                "n": 18,
+                "skewness_sample": 0.4313725003916538,
+                "excess_kurtosis_sample": -0.535283498925311,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.9697263584801211,
+                "p_value": 0.7925269468125551,
+                "alpha": 0.05,
+                "status": "not_rejected"
+              },
+              "y": {
+                "n": 18,
+                "skewness_sample": 0.09101128017882526,
+                "excess_kurtosis_sample": -0.5265744642069743,
+                "test": "Shapiro-Wilk",
+                "statistic": 0.9893984680213408,
+                "p_value": 0.9982241901145865,
+                "alpha": 0.05,
+                "status": "not_rejected"
+              }
+            },
+            "linearity_and_monotonicity": "Not established by a correlation coefficient alone; inspect the paired scatterplot and influential points.",
+            "independence": "Pairwise complete observations are treated as independent rows only if the design supports it.",
+            "policy": "Auto selects Pearson when material non-normality is absent and otherwise Spearman; both coefficients are always disclosed."
+          },
+          "n_rows_in_view": 18,
+          "n_excluded": {},
+          "exclusions_note": "Pairwise complete observations for these two variables only; no value imputed.",
+          "interpretation": "Pearson product-moment correlation (two-sided) on n=18 complete pairs: r=0.889, p=8.114e-07; Pearson correlation = 0.889, 95% CI [0.7217, 0.9582] (large by conventional heuristic only). The two-sided association test rejects zero association at alpha=0.05. The coefficient quantifies linear (Pearson) or monotone rank (Spearman) association, not causality or agreement; inspect the scatterplot and outliers. Correlation does not imply that one variable causes the other.",
+          "plot_suggestion": "Scatterplot of the paired observations with a smooth/linear trend shown only as description; label axes in original units.",
+          "multiple_testing": {
+            "family": "all numeric pairs in ds_example_study_d161728f",
+            "n_tests_in_family": 1,
+            "p_holm": 8.114157414068122e-07,
+            "q_bh": 8.114157414068122e-07
+          }
+        }
+      ],
+      "regression": {
+        "id": "auto_ols__response_time_ms",
+        "type": "ols_regression",
+        "dataset_id": "ds_example_study_d161728f",
+        "target": "response_time_ms",
+        "predictors": [
+          "baseline_score"
+        ],
+        "question": "Which listed predictors are linearly associated with response_time_ms, conditional on the others?",
+        "alpha": 0.05,
+        "status": "ok",
+        "n_complete": 18,
+        "excluded_rows_by_column": {
+          "response_time_ms": 0,
+          "baseline_score": 0
+        },
+        "coefficients": [
+          {
+            "term": "intercept",
+            "estimate": -29.046706291527965,
+            "std_error": 27.01679669280687,
+            "t_statistic": -1.075135095466797,
+            "df": 16,
+            "p_value": 0.2982605178697385,
+            "ci": {
+              "level": 0.95,
+              "low": -86.31975676859251,
+              "high": 28.226344185536586,
+              "method": "OLS t interval"
+            }
+          },
+          {
+            "term": "baseline_score",
+            "estimate": 4.1262198920265725,
+            "std_error": 0.5312212846838843,
+            "t_statistic": 7.767421997185178,
+            "df": 16,
+            "p_value": 8.114157414170224e-07,
+            "ci": {
+              "level": 0.95,
+              "low": 3.0000810755660834,
+              "high": 5.252358708487062,
+              "method": "OLS t interval"
+            },
+            "q_value_bh_slopes": 8.114157414170224e-07
+          }
+        ],
+        "model": {
+          "r_squared": 0.790391670735217,
+          "adjusted_r_squared": 0.7772911501561681,
+          "overall_F": 60.332844482474556,
+          "df_model": 1,
+          "df_residual": 16,
+          "overall_F_p": 8.114157414068096e-07,
+          "residual_standard_error": 4.9153839098548975,
+          "AIC_not_reported": "Not used for model selection in this confirmatory workflow."
+        },
+        "diagnostics": {
+          "residual_normality": {
+            "n": 18,
+            "skewness_sample": -0.26110399919111515,
+            "excess_kurtosis_sample": -1.1328746418938436,
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9322711151254303,
+            "p_value": 0.21285838522515643,
+            "alpha": 0.05,
+            "status": "not_rejected"
+          },
+          "breusch_pagan": {
+            "LM": 0.40978690618781033,
+            "df": 1,
+            "p_value": 0.5220776831657425
+          },
+          "vif": {
+            "baseline_score": 1.0
+          },
+          "condition_number_standardized_predictors": 1.0
+        },
+        "warnings": [],
+        "interpretation_caution": "Observational linear association, not a causal effect. Coefficients are adjusted for the other listed predictors. Measurement units are the original column units; an intercept may be outside the observed predictor range and need not be meaningful. Do not drop predictors solely to improve R-squared.",
+        "interpretation": "OLS on 18 complete rows explains R^2=0.7904 (adjusted R^2=0.7773); overall F p=8.114e-07. Each slope is the adjusted mean difference in the target per one-unit increase in that predictor, holding the other listed predictors fixed, with a conventional OLS confidence interval. This is observational conditional association, not a causal effect. Review VIF, residual plots, influence diagnostics and missingness before substantive interpretation."
+      },
+      "analysis_errors": [],
+      "figures": [],
+      "artifacts": {
+        "cleaned_table": "cleaned_ds_example_study_d161728f.csv",
+        "raw_snapshot": "evidence/raw_snapshot_ds_example_study_d161728f.csv",
+        "row_quality": "audit/row_quality_ds_example_study_d161728f.csv",
+        "figures": []
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "group__response_time_ms__by__group",
+      "type": "group_comparison",
+      "dataset_id": "ds_example_study_d161728f",
+      "outcome": "response_time_ms",
+      "group": "group",
+      "question": "Is response_time_ms distributed differently across levels of group?",
+      "unit": "not specified",
+      "alpha": 0.05,
+      "groups": [
+        {
+          "group": "control",
+          "unit": "not specified",
+          "n": 9,
+          "sum": 1693.0,
+          "mean": 188.11111111111111,
+          "sd_sample": 8.462334849857402,
+          "sem": 2.820778283285801,
+          "min": 176.0,
+          "q1": 182.0,
+          "median": 188.0,
+          "q3": 195.0,
+          "max": 201.0,
+          "iqr": 13.0,
+          "range": 25.0,
+          "skewness_sample": 0.1023761865856662,
+          "excess_kurtosis_sample": -1.1241233613228918,
+          "mad_raw": 7.0,
+          "mad_scaled_normal": 10.3782,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 181.60638472535996,
+            "high": 194.61583749686227,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.04498583204295134,
+          "n_excluded_outcome_missing": 0,
+          "n_excluded_outcome_invalid": 0
+        },
+        {
+          "group": "intervention",
+          "unit": "not specified",
+          "n": 9,
+          "sum": 1558.0,
+          "mean": 173.11111111111111,
+          "sd_sample": 5.688682721958671,
+          "sem": 1.8962275739862235,
+          "min": 164.0,
+          "q1": 169.0,
+          "median": 173.0,
+          "q3": 177.0,
+          "max": 181.0,
+          "iqr": 8.0,
+          "range": 17.0,
+          "skewness_sample": -0.07447531933143417,
+          "excess_kurtosis_sample": -0.927739636811455,
+          "mad_raw": 4.0,
+          "mad_scaled_normal": 5.9304,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 168.73840248421072,
+            "high": 177.4838197380115,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.03286145346445959,
+          "n_excluded_outcome_missing": 0,
+          "n_excluded_outcome_invalid": 0
+        }
+      ],
+      "n_rows_in_view": 18,
+      "n_used": 18,
+      "n_excluded": {
+        "group_missing_rows": 0,
+        "outcome_missing_rows": 0,
+        "outcome_invalid_numeric_rows": 0,
+        "outcome_missing_within_valid_groups": 0
+      },
+      "exclusions_note": "Available-case analysis for this outcome and grouping only; excluded counts are explicit. Missing outcomes are not zero-filled or imputed.",
+      "status": "ok",
+      "primary": {
+        "method": "Student independent-samples t-test (pooled variance)",
+        "statistic_name": "t",
+        "statistic": 4.413202449954,
+        "df": 16,
+        "p_value": 0.00043515138088151946,
+        "estimates": [
+          {
+            "name": "mean_difference",
+            "symbol": "x_bar_1 - x_bar_2",
+            "estimate": 15.0,
+            "ci": {
+              "level": 0.95,
+              "low": 7.794670117920771,
+              "high": 22.20532988207923,
+              "method": "pooled-variance Student-t interval"
+            }
+          }
+        ],
+        "effect_sizes": [
+          {
+            "name": "Cohen's d (pooled SD)",
+            "symbol": "d",
+            "estimate": 2.0804035860743726,
+            "direction": "group 1 minus group 2",
+            "ci": {
+              "level": 0.95,
+              "low": 0.8919606623436404,
+              "high": 3.2282275072605047,
+              "method": "noncentral-t inversion"
+            },
+            "magnitude_heuristic": "large"
+          },
+          {
+            "name": "Hedges' g (small-sample bias corrected)",
+            "symbol": "g",
+            "estimate": 1.9813367486422595,
+            "direction": "group 1 minus group 2",
+            "ci": {
+              "level": 0.95,
+              "low": 0.8494863450891812,
+              "high": 3.074502387867147,
+              "method": "noncentral-t inversion followed by fixed Hedges J"
+            },
+            "magnitude_heuristic": "large"
+          }
+        ],
+        "method_short": "student_t"
+      },
+      "assumptions": {
+        "normality": {
+          "group_1": {
+            "n": 9,
+            "skewness_sample": 0.1023761865856662,
+            "excess_kurtosis_sample": -1.1241233613228918,
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9726372074186052,
+            "p_value": 0.9162947851168862,
+            "alpha": 0.05,
+            "status": "not_rejected"
+          },
+          "group_2": {
+            "n": 9,
+            "skewness_sample": -0.07447531933143417,
+            "excess_kurtosis_sample": -0.927739636811455,
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9721558583362533,
+            "p_value": 0.9125120516070477,
+            "alpha": 0.05,
+            "status": "not_rejected"
+          }
+        },
+        "variance_homogeneity": {
+          "n_groups_tested": 2,
+          "alpha": 0.05,
+          "levene_median": {
+            "name": "Levene-Brown-Forsythe (median centered)",
+            "statistic": 1.5340364333652925,
+            "p_value": 0.2333719905024062,
+            "status": "not_rejected"
+          },
+          "levene_mean": {
+            "statistic": 1.55241186828456,
+            "p_value": 0.23071587457507498
+          },
+          "fligner_killeen": {
+            "statistic": 1.7687166296194303,
+            "p_value": 0.18354098600141577
+          },
+          "decision": "no_evidence_of_variance_difference"
+        },
+        "independence": "Not testable from the table; requires the study design/provenance. Do not assume independent observations for paired, repeated, clustered or longitudinal data.",
+        "policy": "Auto: materially non-normal small group or |skew|>1.5 -> Mann-Whitney; otherwise Levene p<alpha -> Welch, else Student. Alpha decisions are prespecified and are not selected by optimizing significance."
+      },
+      "method_selection": {
+        "requested": "auto",
+        "primary_short": "student_t",
+        "reason": "No material non-normality was detected under the sample-size/skew rule and equal variances were not rejected; pooled-variance t selected."
+      },
+      "sensitivity": [
+        {
+          "method": "Welch independent-samples t-test (unequal variances)",
+          "statistic_name": "t",
+          "statistic": 4.413202449954,
+          "df": 14.004256489409565,
+          "p_value": 0.0005892318556316833,
+          "estimates": [
+            {
+              "name": "mean_difference",
+              "symbol": "x_bar_1 - x_bar_2",
+              "estimate": 15.0,
+              "ci": {
+                "level": 0.95,
+                "low": 7.710308820883524,
+                "high": 22.289691179116474,
+                "method": "Welch-Satterthwaite t interval"
+              }
+            }
+          ],
+          "effect_sizes": [
+            {
+              "name": "Cohen's d (pooled SD; descriptive)",
+              "symbol": "d",
+              "estimate": 2.0804035860743726,
+              "direction": "group 1 minus group 2",
+              "ci": {
+                "level": 0.95,
+                "low": 1.357830995485898,
+                "high": 3.5682663703033306,
+                "method": "stratified percentile bootstrap for Hedges g, scaled to d by observed J"
+              },
+              "magnitude_heuristic": "large"
+            },
+            {
+              "name": "Hedges' g (bias corrected; Welch design)",
+              "symbol": "g",
+              "estimate": 1.9813367486422595,
+              "direction": "group 1 minus group 2",
+              "ci": {
+                "level": 0.95,
+                "low": 1.2931723766532361,
+                "high": 3.3983489240984097,
+                "method": "stratified percentile bootstrap (1500 finite resamples, seed=20250308)"
+              },
+              "magnitude_heuristic": "large"
+            }
+          ],
+          "method_short": "welch_t"
+        },
+        {
+          "method": "Mann-Whitney U two-sided rank test",
+          "statistic_name": "U (first group)",
+          "statistic": 76.0,
+          "p_value": 0.0019976900972723025,
+          "estimates": [
+            {
+              "name": "hodges_lehmann_location_shift",
+              "symbol": "median(x_i - y_j)",
+              "estimate": 15.0,
+              "ci": {
+                "level": 0.95,
+                "low": 7.0,
+                "high": 24.0,
+                "method": "asymptotic tie-aware Mann-Whitney order-statistic interval"
+              }
+            },
+            {
+              "name": "probability_of_superiority",
+              "symbol": "P(X>Y)+0.5P(X=Y)",
+              "estimate": 0.9382716049382716,
+              "ci": null
+            }
+          ],
+          "effect_sizes": [
+            {
+              "name": "Rank-biserial correlation",
+              "symbol": "r_rb",
+              "estimate": 0.8765432098765431,
+              "direction": "positive means group 1 tends to be larger",
+              "ci": {
+                "level": 0.95,
+                "low": 0.6049382716049383,
+                "high": 1.0,
+                "method": "stratified percentile bootstrap (1200 finite resamples, seed=20250309)"
+              },
+              "magnitude_heuristic": "large"
+            }
+          ],
+          "method_short": "mann_whitney"
+        }
+      ],
+      "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=4.413, p=0.000435151. Estimated mean difference (control minus intervention) = 15, 95% CI [7.795, 22.21]. Standardized effect: Hedges' g (small-sample bias corrected) = 1.981, 95% CI [0.8495, 3.075] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, reject the null hypothesis. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold.",
+      "plot_suggestion": "Boxplots with jittered individual observations for a small number of independent groups; show n per group and do not imply a causal ordering.",
+      "multiple_testing": {
+        "family": "same dataset/grouping=group: all 2 outcomes screened",
+        "n_tests_in_family": 2,
+        "p_holm": 0.0008703027617630389,
+        "q_bh": 0.0008703027617630389,
+        "note": "Exploratory auto-screening family. Confirmatory planned analyses should pre-specify outcomes; report both raw and multiplicity-adjusted values without selecting a method by significance."
+      }
+    },
+    {
+      "id": "group__baseline_score__by__group",
+      "type": "group_comparison",
+      "dataset_id": "ds_example_study_d161728f",
+      "outcome": "baseline_score",
+      "group": "group",
+      "question": "Is baseline_score distributed differently across levels of group?",
+      "unit": "not specified",
+      "alpha": 0.05,
+      "groups": [
+        {
+          "group": "control",
+          "unit": "not specified",
+          "n": 9,
+          "sum": 464.6,
+          "mean": 51.62222222222223,
+          "sd_sample": 2.29007520497569,
+          "sem": 0.7633584016585634,
+          "min": 47.8,
+          "q1": 50.2,
+          "median": 51.5,
+          "q3": 53.1,
+          "max": 55.0,
+          "iqr": 2.8999999999999986,
+          "range": 7.200000000000003,
+          "skewness_sample": -0.10918158892492692,
+          "excess_kurtosis_sample": -0.5412306635254618,
+          "mad_raw": 1.6000000000000014,
+          "mad_scaled_normal": 2.372160000000002,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 49.86191459135474,
+            "high": 53.382529853089714,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.04436219725523291,
+          "n_excluded_outcome_missing": 0,
+          "n_excluded_outcome_invalid": 0
+        },
+        {
+          "group": "intervention",
+          "unit": "not specified",
+          "n": 9,
+          "sum": 450.0,
+          "mean": 50.0,
+          "sd_sample": 1.9943670675179126,
+          "sem": 0.6647890225059708,
+          "min": 46.7,
+          "q1": 48.9,
+          "median": 50.1,
+          "q3": 51.0,
+          "max": 53.0,
+          "iqr": 2.1000000000000014,
+          "range": 6.299999999999997,
+          "skewness_sample": -0.019449589203878563,
+          "excess_kurtosis_sample": -0.4351050487311183,
+          "mad_raw": 1.2000000000000028,
+          "mad_scaled_normal": 1.779120000000004,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 48.466993765062895,
+            "high": 51.533006234937105,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.03988734135035825,
+          "n_excluded_outcome_missing": 0,
+          "n_excluded_outcome_invalid": 0
+        }
+      ],
+      "n_rows_in_view": 18,
+      "n_used": 18,
+      "n_excluded": {
+        "group_missing_rows": 0,
+        "outcome_missing_rows": 0,
+        "outcome_invalid_numeric_rows": 0,
+        "outcome_missing_within_valid_groups": 0
+      },
+      "exclusions_note": "Available-case analysis for this outcome and grouping only; excluded counts are explicit. Missing outcomes are not zero-filled or imputed.",
+      "status": "ok",
+      "primary": {
+        "method": "Student independent-samples t-test (pooled variance)",
+        "statistic_name": "t",
+        "statistic": 1.602582331307302,
+        "df": 16,
+        "p_value": 0.12858259881935089,
+        "estimates": [
+          {
+            "name": "mean_difference",
+            "symbol": "x_bar_1 - x_bar_2",
+            "estimate": 1.6222222222222271,
+            "ci": {
+              "level": 0.95,
+              "low": -0.5236628397939374,
+              "high": 3.7681072842383916,
+              "method": "pooled-variance Student-t interval"
+            }
+          }
+        ],
+        "effect_sizes": [
+          {
+            "name": "Cohen's d (pooled SD)",
+            "symbol": "d",
+            "estimate": 0.755464555918093,
+            "direction": "group 1 minus group 2",
+            "ci": {
+              "level": 0.95,
+              "low": -0.21511917755583285,
+              "high": 1.7043260990779705,
+              "method": "noncentral-t inversion"
+            },
+            "magnitude_heuristic": "large"
+          },
+          {
+            "name": "Hedges' g (small-sample bias corrected)",
+            "symbol": "g",
+            "estimate": 0.7194900532553267,
+            "direction": "group 1 minus group 2",
+            "ci": {
+              "level": 0.95,
+              "low": -0.20487540719603128,
+              "high": 1.6231677134075908,
+              "method": "noncentral-t inversion followed by fixed Hedges J"
+            },
+            "magnitude_heuristic": "large"
+          }
+        ],
+        "method_short": "student_t"
+      },
+      "assumptions": {
+        "normality": {
+          "group_1": {
+            "n": 9,
+            "skewness_sample": -0.10918158892492692,
+            "excess_kurtosis_sample": -0.5412306635254618,
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9878723374895023,
+            "p_value": 0.9924667108403203,
+            "alpha": 0.05,
+            "status": "not_rejected"
+          },
+          "group_2": {
+            "n": 9,
+            "skewness_sample": -0.019449589203878563,
+            "excess_kurtosis_sample": -0.4351050487311183,
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9811310290011278,
+            "p_value": 0.9698391020395214,
+            "alpha": 0.05,
+            "status": "not_rejected"
+          }
+        },
+        "variance_homogeneity": {
+          "n_groups_tested": 2,
+          "alpha": 0.05,
+          "levene_median": {
+            "name": "Levene-Brown-Forsythe (median centered)",
+            "statistic": 0.18129038299466266,
+            "p_value": 0.6759388359447466,
+            "status": "not_rejected"
+          },
+          "levene_mean": {
+            "statistic": 0.19288286344255037,
+            "p_value": 0.6664014512677457
+          },
+          "fligner_killeen": {
+            "statistic": 0.38883231687829917,
+            "p_value": 0.5329138249349764
+          },
+          "decision": "no_evidence_of_variance_difference"
+        },
+        "independence": "Not testable from the table; requires the study design/provenance. Do not assume independent observations for paired, repeated, clustered or longitudinal data.",
+        "policy": "Auto: materially non-normal small group or |skew|>1.5 -> Mann-Whitney; otherwise Levene p<alpha -> Welch, else Student. Alpha decisions are prespecified and are not selected by optimizing significance."
+      },
+      "method_selection": {
+        "requested": "auto",
+        "primary_short": "student_t",
+        "reason": "No material non-normality was detected under the sample-size/skew rule and equal variances were not rejected; pooled-variance t selected."
+      },
+      "sensitivity": [
+        {
+          "method": "Welch independent-samples t-test (unequal variances)",
+          "statistic_name": "t",
+          "statistic": 1.6025823313073018,
+          "df": 15.703605918059598,
+          "p_value": 0.1289477499840753,
+          "estimates": [
+            {
+              "name": "mean_difference",
+              "symbol": "x_bar_1 - x_bar_2",
+              "estimate": 1.6222222222222271,
+              "ci": {
+                "level": 0.95,
+                "low": -0.52695925849924,
+                "high": 3.771403702943694,
+                "method": "Welch-Satterthwaite t interval"
+              }
+            }
+          ],
+          "effect_sizes": [
+            {
+              "name": "Cohen's d (pooled SD; descriptive)",
+              "symbol": "d",
+              "estimate": 0.755464555918093,
+              "direction": "group 1 minus group 2",
+              "ci": {
+                "level": 0.95,
+                "low": -0.07338997872767104,
+                "high": 1.9802112847918574,
+                "method": "stratified percentile bootstrap for Hedges g, scaled to d by observed J"
+              },
+              "magnitude_heuristic": "large"
+            },
+            {
+              "name": "Hedges' g (bias corrected; Welch design)",
+              "symbol": "g",
+              "estimate": 0.7194900532553267,
+              "direction": "group 1 minus group 2",
+              "ci": {
+                "level": 0.95,
+                "low": -0.06989521783587718,
+                "high": 1.8859155093255784,
+                "method": "stratified percentile bootstrap (1500 finite resamples, seed=20250379)"
+              },
+              "magnitude_heuristic": "large"
+            }
+          ],
+          "method_short": "welch_t"
+        },
+        {
+          "method": "Mann-Whitney U two-sided rank test",
+          "statistic_name": "U (first group)",
+          "statistic": 57.0,
+          "p_value": 0.1577043874630777,
+          "estimates": [
+            {
+              "name": "hodges_lehmann_location_shift",
+              "symbol": "median(x_i - y_j)",
+              "estimate": 1.7999999999999972,
+              "ci": {
+                "level": 0.95,
+                "low": -0.7999999999999972,
+                "high": 4.0,
+                "method": "asymptotic tie-aware Mann-Whitney order-statistic interval"
+              }
+            },
+            {
+              "name": "probability_of_superiority",
+              "symbol": "P(X>Y)+0.5P(X=Y)",
+              "estimate": 0.7037037037037037,
+              "ci": null
+            }
+          ],
+          "effect_sizes": [
+            {
+              "name": "Rank-biserial correlation",
+              "symbol": "r_rb",
+              "estimate": 0.40740740740740744,
+              "direction": "positive means group 1 tends to be larger",
+              "ci": {
+                "level": 0.95,
+                "low": -0.13580246913580252,
+                "high": 0.8277777777777743,
+                "method": "stratified percentile bootstrap (1200 finite resamples, seed=20250380)"
+              },
+              "magnitude_heuristic": "moderate"
+            }
+          ],
+          "method_short": "mann_whitney"
+        }
+      ],
+      "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=1.603, p=0.128583. Estimated mean difference (control minus intervention) = 1.622, 95% CI [-0.5237, 3.768]. Standardized effect: Hedges' g (small-sample bias corrected) = 0.7195, 95% CI [-0.2049, 1.623] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, do not reject the null hypothesis; this is not evidence that groups are equivalent. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold.",
+      "plot_suggestion": "Boxplots with jittered individual observations for a small number of independent groups; show n per group and do not imply a causal ordering.",
+      "multiple_testing": {
+        "family": "same dataset/grouping=group: all 2 outcomes screened",
+        "n_tests_in_family": 2,
+        "p_holm": 0.12858259881935089,
+        "q_bh": 0.12858259881935089,
+        "note": "Exploratory auto-screening family. Confirmatory planned analyses should pre-specify outcomes; report both raw and multiplicity-adjusted values without selecting a method by significance."
+      }
+    },
+    {
+      "id": "auto_ols__response_time_ms",
+      "type": "ols_regression",
+      "dataset_id": "ds_example_study_d161728f",
+      "target": "response_time_ms",
+      "predictors": [
+        "baseline_score"
+      ],
+      "question": "Which listed predictors are linearly associated with response_time_ms, conditional on the others?",
+      "alpha": 0.05,
+      "status": "ok",
+      "n_complete": 18,
+      "excluded_rows_by_column": {
+        "response_time_ms": 0,
+        "baseline_score": 0
+      },
+      "coefficients": [
+        {
+          "term": "intercept",
+          "estimate": -29.046706291527965,
+          "std_error": 27.01679669280687,
+          "t_statistic": -1.075135095466797,
+          "df": 16,
+          "p_value": 0.2982605178697385,
+          "ci": {
+            "level": 0.95,
+            "low": -86.31975676859251,
+            "high": 28.226344185536586,
+            "method": "OLS t interval"
+          }
+        },
+        {
+          "term": "baseline_score",
+          "estimate": 4.1262198920265725,
+          "std_error": 0.5312212846838843,
+          "t_statistic": 7.767421997185178,
+          "df": 16,
+          "p_value": 8.114157414170224e-07,
+          "ci": {
+            "level": 0.95,
+            "low": 3.0000810755660834,
+            "high": 5.252358708487062,
+            "method": "OLS t interval"
+          },
+          "q_value_bh_slopes": 8.114157414170224e-07
+        }
+      ],
+      "model": {
+        "r_squared": 0.790391670735217,
+        "adjusted_r_squared": 0.7772911501561681,
+        "overall_F": 60.332844482474556,
+        "df_model": 1,
+        "df_residual": 16,
+        "overall_F_p": 8.114157414068096e-07,
+        "residual_standard_error": 4.9153839098548975,
+        "AIC_not_reported": "Not used for model selection in this confirmatory workflow."
+      },
+      "diagnostics": {
+        "residual_normality": {
+          "n": 18,
+          "skewness_sample": -0.26110399919111515,
+          "excess_kurtosis_sample": -1.1328746418938436,
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9322711151254303,
+          "p_value": 0.21285838522515643,
+          "alpha": 0.05,
+          "status": "not_rejected"
+        },
+        "breusch_pagan": {
+          "LM": 0.40978690618781033,
+          "df": 1,
+          "p_value": 0.5220776831657425
+        },
+        "vif": {
+          "baseline_score": 1.0
+        },
+        "condition_number_standardized_predictors": 1.0
+      },
+      "warnings": [],
+      "interpretation_caution": "Observational linear association, not a causal effect. Coefficients are adjusted for the other listed predictors. Measurement units are the original column units; an intercept may be outside the observed predictor range and need not be meaningful. Do not drop predictors solely to improve R-squared.",
+      "interpretation": "OLS on 18 complete rows explains R^2=0.7904 (adjusted R^2=0.7773); overall F p=8.114e-07. Each slope is the adjusted mean difference in the target per one-unit increase in that predictor, holding the other listed predictors fixed, with a conventional OLS confidence interval. This is observational conditional association, not a causal effect. Review VIF, residual plots, influence diagnostics and missingness before substantive interpretation."
+    }
+  ],
+  "primary_results": [
+    {
+      "dataset_id": "ds_example_study_d161728f",
+      "id": "group__response_time_ms__by__group",
+      "type": "group_comparison",
+      "status": "ok",
+      "method": "Student independent-samples t-test (pooled variance)",
+      "p_value": 0.00043515138088151946,
+      "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=4.413, p=0.000435151. Estimated mean difference (control minus intervention) = 15, 95% CI [7.795, 22.21]. Standardized effect: Hedges' g (small-sample bias corrected) = 1.981, 95% CI [0.8495, 3.075] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, reject the null hypothesis. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold.",
+      "evidence_path": "$.datasets[dataset_id=ds_example_study_d161728f].results[id=group__response_time_ms__by__group]",
+      "outcome": "response_time_ms",
+      "group": "group",
+      "effect_size": {
+        "name": "Cohen's d (pooled SD)",
+        "symbol": "d",
+        "estimate": 2.0804035860743726,
+        "direction": "group 1 minus group 2",
+        "ci": {
+          "level": 0.95,
+          "low": 0.8919606623436404,
+          "high": 3.2282275072605047,
+          "method": "noncentral-t inversion"
+        },
+        "magnitude_heuristic": "large"
+      }
+    },
+    {
+      "dataset_id": "ds_example_study_d161728f",
+      "id": "group__baseline_score__by__group",
+      "type": "group_comparison",
+      "status": "ok",
+      "method": "Student independent-samples t-test (pooled variance)",
+      "p_value": 0.12858259881935089,
+      "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=1.603, p=0.128583. Estimated mean difference (control minus intervention) = 1.622, 95% CI [-0.5237, 3.768]. Standardized effect: Hedges' g (small-sample bias corrected) = 0.7195, 95% CI [-0.2049, 1.623] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, do not reject the null hypothesis; this is not evidence that groups are equivalent. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold.",
+      "evidence_path": "$.datasets[dataset_id=ds_example_study_d161728f].results[id=group__baseline_score__by__group]",
+      "outcome": "baseline_score",
+      "group": "group",
+      "effect_size": {
+        "name": "Cohen's d (pooled SD)",
+        "symbol": "d",
+        "estimate": 0.755464555918093,
+        "direction": "group 1 minus group 2",
+        "ci": {
+          "level": 0.95,
+          "low": -0.21511917755583285,
+          "high": 1.7043260990779705,
+          "method": "noncentral-t inversion"
+        },
+        "magnitude_heuristic": "large"
+      }
+    },
+    {
+      "dataset_id": "ds_example_study_d161728f",
+      "id": "auto_ols__response_time_ms",
+      "type": "ols_regression",
+      "status": "ok",
+      "method": "Ordinary least squares with conventional t/F inference",
+      "p_value": 8.114157414068096e-07,
+      "interpretation": "OLS on 18 complete rows explains R^2=0.7904 (adjusted R^2=0.7773); overall F p=8.114e-07. Each slope is the adjusted mean difference in the target per one-unit increase in that predictor, holding the other listed predictors fixed, with a conventional OLS confidence interval. This is observational conditional association, not a causal effect. Review VIF, residual plots, influence diagnostics and missingness before substantive interpretation.",
+      "evidence_path": "$.datasets[dataset_id=ds_example_study_d161728f].results[id=auto_ols__response_time_ms]",
+      "target": "response_time_ms"
+    }
+  ],
+  "descriptive_statistics": {
+    "ds_example_study_d161728f": {
+      "numeric": [
+        {
+          "column": "response_time_ms",
+          "unit": "not specified",
+          "n_invalid_numeric_excluded": 0,
+          "n": 18,
+          "sum": 3251.0,
+          "mean": 180.61111111111111,
+          "sd_sample": 10.415705838039742,
+          "sem": 2.455005409640738,
+          "min": 164.0,
+          "q1": 173.5,
+          "median": 179.5,
+          "q3": 187.25,
+          "max": 201.0,
+          "iqr": 13.75,
+          "range": 37.0,
+          "skewness_sample": 0.4313725003916538,
+          "excess_kurtosis_sample": -0.535283498925311,
+          "mad_raw": 7.5,
+          "mad_scaled_normal": 11.119499999999999,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 175.43150245418602,
+            "high": 185.7907197680362,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.05766924179782078
+        },
+        {
+          "column": "baseline_score",
+          "unit": "not specified",
+          "n_invalid_numeric_excluded": 0,
+          "n": 18,
+          "sum": 914.6,
+          "mean": 50.81111111111111,
+          "sd_sample": 2.244179108110813,
+          "sem": 0.5289580885141114,
+          "min": 46.7,
+          "q1": 49.225,
+          "median": 50.7,
+          "q3": 52.375,
+          "max": 55.0,
+          "iqr": 3.1499999999999986,
+          "range": 8.299999999999997,
+          "skewness_sample": 0.09101128017882526,
+          "excess_kurtosis_sample": -0.5265744642069743,
+          "mad_raw": 1.6499999999999986,
+          "mad_scaled_normal": 2.4462899999999976,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 49.6951070959431,
+            "high": 51.92711512627912,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.04416709375245423
+        }
+      ],
+      "categorical": [
+        {
+          "column": "group",
+          "n_nonmissing": 18,
+          "n_missing": 0,
+          "unique_observed": 2,
+          "frequencies": [
+            {
+              "level": "control",
+              "count": 9,
+              "percent_nonmissing": 50.0
+            },
+            {
+              "level": "intervention",
+              "count": 9,
+              "percent_nonmissing": 50.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "inferential_results": [
+    {
+      "id": "group__response_time_ms__by__group",
+      "type": "group_comparison",
+      "dataset_id": "ds_example_study_d161728f",
+      "outcome": "response_time_ms",
+      "group": "group",
+      "question": "Is response_time_ms distributed differently across levels of group?",
+      "unit": "not specified",
+      "alpha": 0.05,
+      "groups": [
+        {
+          "group": "control",
+          "unit": "not specified",
+          "n": 9,
+          "sum": 1693.0,
+          "mean": 188.11111111111111,
+          "sd_sample": 8.462334849857402,
+          "sem": 2.820778283285801,
+          "min": 176.0,
+          "q1": 182.0,
+          "median": 188.0,
+          "q3": 195.0,
+          "max": 201.0,
+          "iqr": 13.0,
+          "range": 25.0,
+          "skewness_sample": 0.1023761865856662,
+          "excess_kurtosis_sample": -1.1241233613228918,
+          "mad_raw": 7.0,
+          "mad_scaled_normal": 10.3782,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 181.60638472535996,
+            "high": 194.61583749686227,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.04498583204295134,
+          "n_excluded_outcome_missing": 0,
+          "n_excluded_outcome_invalid": 0
+        },
+        {
+          "group": "intervention",
+          "unit": "not specified",
+          "n": 9,
+          "sum": 1558.0,
+          "mean": 173.11111111111111,
+          "sd_sample": 5.688682721958671,
+          "sem": 1.8962275739862235,
+          "min": 164.0,
+          "q1": 169.0,
+          "median": 173.0,
+          "q3": 177.0,
+          "max": 181.0,
+          "iqr": 8.0,
+          "range": 17.0,
+          "skewness_sample": -0.07447531933143417,
+          "excess_kurtosis_sample": -0.927739636811455,
+          "mad_raw": 4.0,
+          "mad_scaled_normal": 5.9304,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 168.73840248421072,
+            "high": 177.4838197380115,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.03286145346445959,
+          "n_excluded_outcome_missing": 0,
+          "n_excluded_outcome_invalid": 0
+        }
+      ],
+      "n_rows_in_view": 18,
+      "n_used": 18,
+      "n_excluded": {
+        "group_missing_rows": 0,
+        "outcome_missing_rows": 0,
+        "outcome_invalid_numeric_rows": 0,
+        "outcome_missing_within_valid_groups": 0
+      },
+      "exclusions_note": "Available-case analysis for this outcome and grouping only; excluded counts are explicit. Missing outcomes are not zero-filled or imputed.",
+      "status": "ok",
+      "primary": {
+        "method": "Student independent-samples t-test (pooled variance)",
+        "statistic_name": "t",
+        "statistic": 4.413202449954,
+        "df": 16,
+        "p_value": 0.00043515138088151946,
+        "estimates": [
+          {
+            "name": "mean_difference",
+            "symbol": "x_bar_1 - x_bar_2",
+            "estimate": 15.0,
+            "ci": {
+              "level": 0.95,
+              "low": 7.794670117920771,
+              "high": 22.20532988207923,
+              "method": "pooled-variance Student-t interval"
+            }
+          }
+        ],
+        "effect_sizes": [
+          {
+            "name": "Cohen's d (pooled SD)",
+            "symbol": "d",
+            "estimate": 2.0804035860743726,
+            "direction": "group 1 minus group 2",
+            "ci": {
+              "level": 0.95,
+              "low": 0.8919606623436404,
+              "high": 3.2282275072605047,
+              "method": "noncentral-t inversion"
+            },
+            "magnitude_heuristic": "large"
+          },
+          {
+            "name": "Hedges' g (small-sample bias corrected)",
+            "symbol": "g",
+            "estimate": 1.9813367486422595,
+            "direction": "group 1 minus group 2",
+            "ci": {
+              "level": 0.95,
+              "low": 0.8494863450891812,
+              "high": 3.074502387867147,
+              "method": "noncentral-t inversion followed by fixed Hedges J"
+            },
+            "magnitude_heuristic": "large"
+          }
+        ],
+        "method_short": "student_t"
+      },
+      "assumptions": {
+        "normality": {
+          "group_1": {
+            "n": 9,
+            "skewness_sample": 0.1023761865856662,
+            "excess_kurtosis_sample": -1.1241233613228918,
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9726372074186052,
+            "p_value": 0.9162947851168862,
+            "alpha": 0.05,
+            "status": "not_rejected"
+          },
+          "group_2": {
+            "n": 9,
+            "skewness_sample": -0.07447531933143417,
+            "excess_kurtosis_sample": -0.927739636811455,
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9721558583362533,
+            "p_value": 0.9125120516070477,
+            "alpha": 0.05,
+            "status": "not_rejected"
+          }
+        },
+        "variance_homogeneity": {
+          "n_groups_tested": 2,
+          "alpha": 0.05,
+          "levene_median": {
+            "name": "Levene-Brown-Forsythe (median centered)",
+            "statistic": 1.5340364333652925,
+            "p_value": 0.2333719905024062,
+            "status": "not_rejected"
+          },
+          "levene_mean": {
+            "statistic": 1.55241186828456,
+            "p_value": 0.23071587457507498
+          },
+          "fligner_killeen": {
+            "statistic": 1.7687166296194303,
+            "p_value": 0.18354098600141577
+          },
+          "decision": "no_evidence_of_variance_difference"
+        },
+        "independence": "Not testable from the table; requires the study design/provenance. Do not assume independent observations for paired, repeated, clustered or longitudinal data.",
+        "policy": "Auto: materially non-normal small group or |skew|>1.5 -> Mann-Whitney; otherwise Levene p<alpha -> Welch, else Student. Alpha decisions are prespecified and are not selected by optimizing significance."
+      },
+      "method_selection": {
+        "requested": "auto",
+        "primary_short": "student_t",
+        "reason": "No material non-normality was detected under the sample-size/skew rule and equal variances were not rejected; pooled-variance t selected."
+      },
+      "sensitivity": [
+        {
+          "method": "Welch independent-samples t-test (unequal variances)",
+          "statistic_name": "t",
+          "statistic": 4.413202449954,
+          "df": 14.004256489409565,
+          "p_value": 0.0005892318556316833,
+          "estimates": [
+            {
+              "name": "mean_difference",
+              "symbol": "x_bar_1 - x_bar_2",
+              "estimate": 15.0,
+              "ci": {
+                "level": 0.95,
+                "low": 7.710308820883524,
+                "high": 22.289691179116474,
+                "method": "Welch-Satterthwaite t interval"
+              }
+            }
+          ],
+          "effect_sizes": [
+            {
+              "name": "Cohen's d (pooled SD; descriptive)",
+              "symbol": "d",
+              "estimate": 2.0804035860743726,
+              "direction": "group 1 minus group 2",
+              "ci": {
+                "level": 0.95,
+                "low": 1.357830995485898,
+                "high": 3.5682663703033306,
+                "method": "stratified percentile bootstrap for Hedges g, scaled to d by observed J"
+              },
+              "magnitude_heuristic": "large"
+            },
+            {
+              "name": "Hedges' g (bias corrected; Welch design)",
+              "symbol": "g",
+              "estimate": 1.9813367486422595,
+              "direction": "group 1 minus group 2",
+              "ci": {
+                "level": 0.95,
+                "low": 1.2931723766532361,
+                "high": 3.3983489240984097,
+                "method": "stratified percentile bootstrap (1500 finite resamples, seed=20250308)"
+              },
+              "magnitude_heuristic": "large"
+            }
+          ],
+          "method_short": "welch_t"
+        },
+        {
+          "method": "Mann-Whitney U two-sided rank test",
+          "statistic_name": "U (first group)",
+          "statistic": 76.0,
+          "p_value": 0.0019976900972723025,
+          "estimates": [
+            {
+              "name": "hodges_lehmann_location_shift",
+              "symbol": "median(x_i - y_j)",
+              "estimate": 15.0,
+              "ci": {
+                "level": 0.95,
+                "low": 7.0,
+                "high": 24.0,
+                "method": "asymptotic tie-aware Mann-Whitney order-statistic interval"
+              }
+            },
+            {
+              "name": "probability_of_superiority",
+              "symbol": "P(X>Y)+0.5P(X=Y)",
+              "estimate": 0.9382716049382716,
+              "ci": null
+            }
+          ],
+          "effect_sizes": [
+            {
+              "name": "Rank-biserial correlation",
+              "symbol": "r_rb",
+              "estimate": 0.8765432098765431,
+              "direction": "positive means group 1 tends to be larger",
+              "ci": {
+                "level": 0.95,
+                "low": 0.6049382716049383,
+                "high": 1.0,
+                "method": "stratified percentile bootstrap (1200 finite resamples, seed=20250309)"
+              },
+              "magnitude_heuristic": "large"
+            }
+          ],
+          "method_short": "mann_whitney"
+        }
+      ],
+      "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=4.413, p=0.000435151. Estimated mean difference (control minus intervention) = 15, 95% CI [7.795, 22.21]. Standardized effect: Hedges' g (small-sample bias corrected) = 1.981, 95% CI [0.8495, 3.075] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, reject the null hypothesis. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold.",
+      "plot_suggestion": "Boxplots with jittered individual observations for a small number of independent groups; show n per group and do not imply a causal ordering.",
+      "multiple_testing": {
+        "family": "same dataset/grouping=group: all 2 outcomes screened",
+        "n_tests_in_family": 2,
+        "p_holm": 0.0008703027617630389,
+        "q_bh": 0.0008703027617630389,
+        "note": "Exploratory auto-screening family. Confirmatory planned analyses should pre-specify outcomes; report both raw and multiplicity-adjusted values without selecting a method by significance."
+      }
+    },
+    {
+      "id": "group__baseline_score__by__group",
+      "type": "group_comparison",
+      "dataset_id": "ds_example_study_d161728f",
+      "outcome": "baseline_score",
+      "group": "group",
+      "question": "Is baseline_score distributed differently across levels of group?",
+      "unit": "not specified",
+      "alpha": 0.05,
+      "groups": [
+        {
+          "group": "control",
+          "unit": "not specified",
+          "n": 9,
+          "sum": 464.6,
+          "mean": 51.62222222222223,
+          "sd_sample": 2.29007520497569,
+          "sem": 0.7633584016585634,
+          "min": 47.8,
+          "q1": 50.2,
+          "median": 51.5,
+          "q3": 53.1,
+          "max": 55.0,
+          "iqr": 2.8999999999999986,
+          "range": 7.200000000000003,
+          "skewness_sample": -0.10918158892492692,
+          "excess_kurtosis_sample": -0.5412306635254618,
+          "mad_raw": 1.6000000000000014,
+          "mad_scaled_normal": 2.372160000000002,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 49.86191459135474,
+            "high": 53.382529853089714,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.04436219725523291,
+          "n_excluded_outcome_missing": 0,
+          "n_excluded_outcome_invalid": 0
+        },
+        {
+          "group": "intervention",
+          "unit": "not specified",
+          "n": 9,
+          "sum": 450.0,
+          "mean": 50.0,
+          "sd_sample": 1.9943670675179126,
+          "sem": 0.6647890225059708,
+          "min": 46.7,
+          "q1": 48.9,
+          "median": 50.1,
+          "q3": 51.0,
+          "max": 53.0,
+          "iqr": 2.1000000000000014,
+          "range": 6.299999999999997,
+          "skewness_sample": -0.019449589203878563,
+          "excess_kurtosis_sample": -0.4351050487311183,
+          "mad_raw": 1.2000000000000028,
+          "mad_scaled_normal": 1.779120000000004,
+          "mean_ci": {
+            "level": 0.95,
+            "low": 48.466993765062895,
+            "high": 51.533006234937105,
+            "method": "Student-t mean interval"
+          },
+          "cv": 0.03988734135035825,
+          "n_excluded_outcome_missing": 0,
+          "n_excluded_outcome_invalid": 0
+        }
+      ],
+      "n_rows_in_view": 18,
+      "n_used": 18,
+      "n_excluded": {
+        "group_missing_rows": 0,
+        "outcome_missing_rows": 0,
+        "outcome_invalid_numeric_rows": 0,
+        "outcome_missing_within_valid_groups": 0
+      },
+      "exclusions_note": "Available-case analysis for this outcome and grouping only; excluded counts are explicit. Missing outcomes are not zero-filled or imputed.",
+      "status": "ok",
+      "primary": {
+        "method": "Student independent-samples t-test (pooled variance)",
+        "statistic_name": "t",
+        "statistic": 1.602582331307302,
+        "df": 16,
+        "p_value": 0.12858259881935089,
+        "estimates": [
+          {
+            "name": "mean_difference",
+            "symbol": "x_bar_1 - x_bar_2",
+            "estimate": 1.6222222222222271,
+            "ci": {
+              "level": 0.95,
+              "low": -0.5236628397939374,
+              "high": 3.7681072842383916,
+              "method": "pooled-variance Student-t interval"
+            }
+          }
+        ],
+        "effect_sizes": [
+          {
+            "name": "Cohen's d (pooled SD)",
+            "symbol": "d",
+            "estimate": 0.755464555918093,
+            "direction": "group 1 minus group 2",
+            "ci": {
+              "level": 0.95,
+              "low": -0.21511917755583285,
+              "high": 1.7043260990779705,
+              "method": "noncentral-t inversion"
+            },
+            "magnitude_heuristic": "large"
+          },
+          {
+            "name": "Hedges' g (small-sample bias corrected)",
+            "symbol": "g",
+            "estimate": 0.7194900532553267,
+            "direction": "group 1 minus group 2",
+            "ci": {
+              "level": 0.95,
+              "low": -0.20487540719603128,
+              "high": 1.6231677134075908,
+              "method": "noncentral-t inversion followed by fixed Hedges J"
+            },
+            "magnitude_heuristic": "large"
+          }
+        ],
+        "method_short": "student_t"
+      },
+      "assumptions": {
+        "normality": {
+          "group_1": {
+            "n": 9,
+            "skewness_sample": -0.10918158892492692,
+            "excess_kurtosis_sample": -0.5412306635254618,
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9878723374895023,
+            "p_value": 0.9924667108403203,
+            "alpha": 0.05,
+            "status": "not_rejected"
+          },
+          "group_2": {
+            "n": 9,
+            "skewness_sample": -0.019449589203878563,
+            "excess_kurtosis_sample": -0.4351050487311183,
+            "test": "Shapiro-Wilk",
+            "statistic": 0.9811310290011278,
+            "p_value": 0.9698391020395214,
+            "alpha": 0.05,
+            "status": "not_rejected"
+          }
+        },
+        "variance_homogeneity": {
+          "n_groups_tested": 2,
+          "alpha": 0.05,
+          "levene_median": {
+            "name": "Levene-Brown-Forsythe (median centered)",
+            "statistic": 0.18129038299466266,
+            "p_value": 0.6759388359447466,
+            "status": "not_rejected"
+          },
+          "levene_mean": {
+            "statistic": 0.19288286344255037,
+            "p_value": 0.6664014512677457
+          },
+          "fligner_killeen": {
+            "statistic": 0.38883231687829917,
+            "p_value": 0.5329138249349764
+          },
+          "decision": "no_evidence_of_variance_difference"
+        },
+        "independence": "Not testable from the table; requires the study design/provenance. Do not assume independent observations for paired, repeated, clustered or longitudinal data.",
+        "policy": "Auto: materially non-normal small group or |skew|>1.5 -> Mann-Whitney; otherwise Levene p<alpha -> Welch, else Student. Alpha decisions are prespecified and are not selected by optimizing significance."
+      },
+      "method_selection": {
+        "requested": "auto",
+        "primary_short": "student_t",
+        "reason": "No material non-normality was detected under the sample-size/skew rule and equal variances were not rejected; pooled-variance t selected."
+      },
+      "sensitivity": [
+        {
+          "method": "Welch independent-samples t-test (unequal variances)",
+          "statistic_name": "t",
+          "statistic": 1.6025823313073018,
+          "df": 15.703605918059598,
+          "p_value": 0.1289477499840753,
+          "estimates": [
+            {
+              "name": "mean_difference",
+              "symbol": "x_bar_1 - x_bar_2",
+              "estimate": 1.6222222222222271,
+              "ci": {
+                "level": 0.95,
+                "low": -0.52695925849924,
+                "high": 3.771403702943694,
+                "method": "Welch-Satterthwaite t interval"
+              }
+            }
+          ],
+          "effect_sizes": [
+            {
+              "name": "Cohen's d (pooled SD; descriptive)",
+              "symbol": "d",
+              "estimate": 0.755464555918093,
+              "direction": "group 1 minus group 2",
+              "ci": {
+                "level": 0.95,
+                "low": -0.07338997872767104,
+                "high": 1.9802112847918574,
+                "method": "stratified percentile bootstrap for Hedges g, scaled to d by observed J"
+              },
+              "magnitude_heuristic": "large"
+            },
+            {
+              "name": "Hedges' g (bias corrected; Welch design)",
+              "symbol": "g",
+              "estimate": 0.7194900532553267,
+              "direction": "group 1 minus group 2",
+              "ci": {
+                "level": 0.95,
+                "low": -0.06989521783587718,
+                "high": 1.8859155093255784,
+                "method": "stratified percentile bootstrap (1500 finite resamples, seed=20250379)"
+              },
+              "magnitude_heuristic": "large"
+            }
+          ],
+          "method_short": "welch_t"
+        },
+        {
+          "method": "Mann-Whitney U two-sided rank test",
+          "statistic_name": "U (first group)",
+          "statistic": 57.0,
+          "p_value": 0.1577043874630777,
+          "estimates": [
+            {
+              "name": "hodges_lehmann_location_shift",
+              "symbol": "median(x_i - y_j)",
+              "estimate": 1.7999999999999972,
+              "ci": {
+                "level": 0.95,
+                "low": -0.7999999999999972,
+                "high": 4.0,
+                "method": "asymptotic tie-aware Mann-Whitney order-statistic interval"
+              }
+            },
+            {
+              "name": "probability_of_superiority",
+              "symbol": "P(X>Y)+0.5P(X=Y)",
+              "estimate": 0.7037037037037037,
+              "ci": null
+            }
+          ],
+          "effect_sizes": [
+            {
+              "name": "Rank-biserial correlation",
+              "symbol": "r_rb",
+              "estimate": 0.40740740740740744,
+              "direction": "positive means group 1 tends to be larger",
+              "ci": {
+                "level": 0.95,
+                "low": -0.13580246913580252,
+                "high": 0.8277777777777743,
+                "method": "stratified percentile bootstrap (1200 finite resamples, seed=20250380)"
+              },
+              "magnitude_heuristic": "moderate"
+            }
+          ],
+          "method_short": "mann_whitney"
+        }
+      ],
+      "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=1.603, p=0.128583. Estimated mean difference (control minus intervention) = 1.622, 95% CI [-0.5237, 3.768]. Standardized effect: Hedges' g (small-sample bias corrected) = 0.7195, 95% CI [-0.2049, 1.623] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, do not reject the null hypothesis; this is not evidence that groups are equivalent. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold.",
+      "plot_suggestion": "Boxplots with jittered individual observations for a small number of independent groups; show n per group and do not imply a causal ordering.",
+      "multiple_testing": {
+        "family": "same dataset/grouping=group: all 2 outcomes screened",
+        "n_tests_in_family": 2,
+        "p_holm": 0.12858259881935089,
+        "q_bh": 0.12858259881935089,
+        "note": "Exploratory auto-screening family. Confirmatory planned analyses should pre-specify outcomes; report both raw and multiplicity-adjusted values without selecting a method by significance."
+      }
+    },
+    {
+      "id": "auto_ols__response_time_ms",
+      "type": "ols_regression",
+      "dataset_id": "ds_example_study_d161728f",
+      "target": "response_time_ms",
+      "predictors": [
+        "baseline_score"
+      ],
+      "question": "Which listed predictors are linearly associated with response_time_ms, conditional on the others?",
+      "alpha": 0.05,
+      "status": "ok",
+      "n_complete": 18,
+      "excluded_rows_by_column": {
+        "response_time_ms": 0,
+        "baseline_score": 0
+      },
+      "coefficients": [
+        {
+          "term": "intercept",
+          "estimate": -29.046706291527965,
+          "std_error": 27.01679669280687,
+          "t_statistic": -1.075135095466797,
+          "df": 16,
+          "p_value": 0.2982605178697385,
+          "ci": {
+            "level": 0.95,
+            "low": -86.31975676859251,
+            "high": 28.226344185536586,
+            "method": "OLS t interval"
+          }
+        },
+        {
+          "term": "baseline_score",
+          "estimate": 4.1262198920265725,
+          "std_error": 0.5312212846838843,
+          "t_statistic": 7.767421997185178,
+          "df": 16,
+          "p_value": 8.114157414170224e-07,
+          "ci": {
+            "level": 0.95,
+            "low": 3.0000810755660834,
+            "high": 5.252358708487062,
+            "method": "OLS t interval"
+          },
+          "q_value_bh_slopes": 8.114157414170224e-07
+        }
+      ],
+      "model": {
+        "r_squared": 0.790391670735217,
+        "adjusted_r_squared": 0.7772911501561681,
+        "overall_F": 60.332844482474556,
+        "df_model": 1,
+        "df_residual": 16,
+        "overall_F_p": 8.114157414068096e-07,
+        "residual_standard_error": 4.9153839098548975,
+        "AIC_not_reported": "Not used for model selection in this confirmatory workflow."
+      },
+      "diagnostics": {
+        "residual_normality": {
+          "n": 18,
+          "skewness_sample": -0.26110399919111515,
+          "excess_kurtosis_sample": -1.1328746418938436,
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9322711151254303,
+          "p_value": 0.21285838522515643,
+          "alpha": 0.05,
+          "status": "not_rejected"
+        },
+        "breusch_pagan": {
+          "LM": 0.40978690618781033,
+          "df": 1,
+          "p_value": 0.5220776831657425
+        },
+        "vif": {
+          "baseline_score": 1.0
+        },
+        "condition_number_standardized_predictors": 1.0
+      },
+      "warnings": [],
+      "interpretation_caution": "Observational linear association, not a causal effect. Coefficients are adjusted for the other listed predictors. Measurement units are the original column units; an intercept may be outside the observed predictor range and need not be meaningful. Do not drop predictors solely to improve R-squared.",
+      "interpretation": "OLS on 18 complete rows explains R^2=0.7904 (adjusted R^2=0.7773); overall F p=8.114e-07. Each slope is the adjusted mean difference in the target per one-unit increase in that predictor, holding the other listed predictors fixed, with a conventional OLS confidence interval. This is observational conditional association, not a causal effect. Review VIF, residual plots, influence diagnostics and missingness before substantive interpretation."
+    }
+  ],
+  "uncertainty": [
+    "ds_example_study_d161728f: one or more numeric column units are not specified in supplied metadata; no unit was guessed.",
+    "Independence of observations and validity of any pairing cannot be proven from the table; confirm the study design and data provenance.",
+    "Conventional effect-size magnitude labels are heuristics, not thresholds for real-world importance.",
+    "Exploratory auto screens are not confirmatory hypotheses and require independent validation; multiple-testing adjustments are recorded where a family was defined.",
+    "No causal conclusion follows from observational associations or group differences."
+  ],
+  "manual_confirmation": [
+    "ds_example_study_d161728f: one or more numeric column units are not specified in supplied metadata; no unit was guessed.",
+    "Independence of observations and validity of any pairing cannot be proven from the table; confirm the study design and data provenance.",
+    "Conventional effect-size magnitude labels are heuristics, not thresholds for real-world importance.",
+    "Exploratory auto screens are not confirmatory hypotheses and require independent validation; multiple-testing adjustments are recorded where a family was defined.",
+    "No causal conclusion follows from observational associations or group differences."
+  ],
+  "warnings": [],
+  "input_notes": [],
+  "change_record": [
+    {
+      "seq": 1,
+      "action": "preserve_and_hash_inputs",
+      "detail": "Original files were read only; SHA-256 hashes recorded in sources."
+    },
+    {
+      "seq": 2,
+      "action": "profile_types_missing_invalid_and_duplicates",
+      "detail": "Raw rows retained; missing tokens classified separately from invalid numeric text; exact duplicates counted and row IDs stored."
+    },
+    {
+      "seq": 3,
+      "action": "flag_distribution_tail_candidates",
+      "detail": "Tukey fences and modified z used for candidate flags only; no outlier automatically deleted."
+    },
+    {
+      "seq": 4,
+      "action": "define_analysis_view",
+      "detail": "Duplicate policy=retain; outlier policy=flag_and_retain; per-analysis valid-value exclusions recorded in each result."
+    },
+    {
+      "seq": 5,
+      "action": "compute_and_cross_check",
+      "detail": "Alpha=0.05; seed=20250308; stratified bootstrap resamples=1500 where applicable; sensitivity methods computed independently of significance."
+    },
+    {
+      "seq": 6,
+      "action": "emit_machine_and_human_evidence",
+      "detail": "Numeric JSON, Markdown interpretation, cleaned view, raw snapshot, row flags, and optional descriptive figures written."
+    }
+  ],
+  "artifacts": [
+    "result.json",
+    "analysis_evidence.json",
+    "report.md",
+    "run.log",
+    "cleaned_ds_example_study_d161728f.csv",
+    "evidence/raw_snapshot_ds_example_study_d161728f.csv",
+    "audit/row_quality_ds_example_study_d161728f.csv",
+    "cleaned.csv"
+  ],
+  "applied_plan": {
+    "source": "auto_exploratory",
+    "analyses": [],
+    "cleaning": {},
+    "plan_adapter_notes": []
+  },
+  "derived_columns": [],
+  "output_contract": {
+    "source_definition": {
+      "primary_p_value": "Two-sided p-value for the primary independent-groups comparison of response_time_ms",
+      "hedges_g": "Bias-corrected standardized mean difference from the primary comparison, oriented as first listed group minus second (control minus intervention here)",
+      "mean_difference_ci": "95% confidence interval for the raw-unit mean difference from that comparison",
+      "interpretation": "Guarded interpretation including direction, magnitude, uncertainty and limitations"
+    },
+    "required_fields": [
+      "primary_p_value",
+      "hedges_g",
+      "mean_difference_ci",
+      "interpretation"
+    ],
+    "contract_fill_status": "filled_and_validated",
+    "instruction": "Preserve every computed value here. When output_contract is present, its required fields are mapped to TOP LEVEL automatically where a computed value is unambiguous. Review and overwrite any remaining needs_agent_mapping entries using finalize --values; never rename/delete required keys or invent unavailable values.",
+    "already_top_level": [],
+    "needs_agent_mapping": [],
+    "auto_mapped_fields": [
+      "interpretation",
+      "mean_difference_ci",
+      "primary_p_value"
+    ]
+  },
+  "primary_p_value": 0.00043515138088151946,
+  "mean_difference_ci": {
+    "level": 0.95,
+    "low": 7.794670117920771,
+    "high": 22.20532988207923,
+    "method": "pooled-variance Student-t interval"
+  },
+  "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=4.413, p=0.000435151. Estimated mean difference (control minus intervention) = 15, 95% CI [7.795, 22.21]. Standardized effect: Hedges' g (small-sample bias corrected) = 1.981, 95% CI [0.8495, 3.075] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, reject the null hypothesis. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold.",
+  "contract_validation": {
+    "checked": true,
+    "valid": true,
+    "required_fields": [
+      "primary_p_value",
+      "hedges_g",
+      "mean_difference_ci",
+      "interpretation"
+    ],
+    "missing_fields": [],
+    "null_required_fields": [],
+    "case_id_expected": "example-synthetic-not-official-001",
+    "overlay_fields": [
+      "primary_p_value",
+      "hedges_g",
+      "mean_difference_ci",
+      "interpretation"
+    ]
+  },
+  "hedges_g": 1.9813367486422595
+}
