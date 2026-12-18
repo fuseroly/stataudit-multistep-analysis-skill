@@ -1,0 +1,11 @@
+{
+  "primary_p_value": 0.00043515138088151946,
+  "hedges_g": 1.9813367486422595,
+  "mean_difference_ci": {
+    "level": 0.95,
+    "low": 7.794670117920771,
+    "high": 22.20532988207923,
+    "method": "pooled-variance Student-t interval"
+  },
+  "interpretation": "Student independent-samples t-test (pooled variance) gave t(16)=4.413, p=0.000435151. Estimated mean difference (control minus intervention) = 15, 95% CI [7.795, 22.21]. Standardized effect: Hedges' g (small-sample bias corrected) = 1.981, 95% CI [0.8495, 3.075] (large by conventional heuristic only); direction is group 1 minus group 2. At the prespecified two-sided alpha=0.05, reject the null hypothesis. The mean-difference interval concerns the average effect, not individual values. Practical importance requires a domain threshold."
+}
