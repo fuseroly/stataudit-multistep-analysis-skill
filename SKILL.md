@@ -25,7 +25,7 @@ Let `SKILL_DIR` be the directory containing this `SKILL.md` (the platform instal
 SKILL_DIR="/skills/weekly-skill"          # or the directory where this SKILL.md was loaded from
 PY=python3
 "$PY" "$SKILL_DIR/scripts/statlab.py" --version
-"$PY" "$SKILL_DIR/scripts/statlab.py" inspect --input /input --out /app/work/inventory.json
+"$PY" "$SKILL_DIR/scripts/multistep.py" --version
 ```
 
 `inspect` only discovers inputs and roles. It does not test hypotheses. Supported readers include sniffed CSV/TSV, JSON/JSONL tables, inline JSON rows, SQLite tables/views, and a single read-only `SELECT`/`WITH` query from `case.json` or a `.sql` file. If an optional format (for example XLSX without its reader) is not parsed, record it and use a real available converter; do not pretend it was analyzed.
@@ -40,20 +40,22 @@ Run the chain in this order and keep every stage's artifact:
 4. **Evidence computation + figures:** primary estimates, compatible effect sizes/CIs, multiplicity and guarded interpretations are written to `result.json`; charts are selected for the data shape (group boxplots, distribution histograms, correlation heatmap) and reference the same computed evidence.
 5. **Report + contract handoff:** `report.md` is generated from the same evidence object; common unambiguous contract fields are mapped automatically with their basis recorded. Review `contract_validation`, map/override task-specific fields via `finalize`, then run `validate-output`.
 
-If a stage fails, read its recorded reason instead of skipping it: `run.log`, `status_reasons`, `warnings`, `input_notes`, `datasets[*].analysis_errors` and `contract_validation` point to the failed stage. A failed optional figure or optional format does not erase successfully computed evidence; a missing table or unavailable inference keeps an honest `insufficient_evidence`/`partial` status. Re-run the same command on the same files and seed to reproduce; add `--no-figures` only to isolate a plotting dependency problem.
+`scripts/multistep.py` is the checkpointed runner for this chain. It writes `/app/work/pipeline_state.json` and `/app/output/pipeline_manifest.json`: each stage's command, UTC start time, wall time, return code, hashes/bytes of its actual outputs, and bounded stdout/stderr tail. `multistep.py resume ...` skips a stage only when its prior `status=ok`, input/plan/value signature is unchanged, and every expected output still exists and is non-empty; re-running an upstream stage invalidates all downstream checkpoints. Exit codes: `0` completed and contract valid, `3` analysis completed but contract/validation needs review, `1` inspect/analyze failed. This is recovery without silently reusing stale evidence.
+
+If a stage fails, read its recorded reason instead of skipping it: `pipeline_manifest.json`, `run.log`, `status_reasons`, `warnings`, `input_notes`, `datasets[*].analysis_errors` and `contract_validation` point to the failed stage. A failed optional figure or optional format does not erase successfully computed evidence; a missing table or unavailable inference keeps an honest `insufficient_evidence`/`partial` status. Re-run with `multistep.py resume`; add `--no-figures` only to isolate a plotting dependency problem.
 
 ## Fast path: run the evidence engine
 
 First run the evidence engine on the actual input. If the runtime `case.json` carries an explicit `analysis_plan` (also accepted as `analysisPlan` / `plan.questions`), the engine automatically compiles it into a confirmatory plan: `group_compare` / `group_comparison`, `correlation`, `paired`, `ols`, `categorical_association`, and `descriptive` are recognized; common explicit test names (for example `welch_anova`, `kruskal`, `mann_whitney`, `pearson`, `paired_t`) are preserved as requested methods. A `derive` block in the manifest is applied and audited before analysis (numeric binning with edge labels, numerator/denominator ratios, or safe arithmetic expressions); `group_order` controls categorical display order and `cleaning.duplicate_policy` is honored. `result.json.applied_plan.source` records what was used. With no explicit plan, the same command runs the disclosed auto exploratory screen: it profiles every table, computes numeric/categorical descriptives, audits quality, screens each categorical grouping variable against each numeric outcome, computes numeric correlations with multiplicity adjustments, fits an exploratory OLS only when a target-like name is present, and generates descriptive figures.
 
 ```bash
-"$PY" "$SKILL_DIR/scripts/statlab.py" analyze \
+"$PY" "$SKILL_DIR/scripts/multistep.py" run \
   --input /input --case /input/case.json \
   --out /app/output --work /app/work \
-  --seed 20250308 --bootstrap 1500
+  --seed 20250308 --bootstrap 1500 --timeout 780
 ```
 
-If `/input/case.json` does not exist, omit `--case`. The command writes:
+If `/input/case.json` does not exist, omit `--case`. The runner invokes the same evidence engine (`statlab.py inspect` → `statlab.py analyze` → optional `finalize` → `validate-output`) and writes:
 
 - `/app/output/result.json` — canonical machine-readable values and all evidence; `/app/output/analysis_evidence.json` is an untouched copy of this computed evidence.
 - `/app/output/report.md` — human-readable tables and guarded interpretations.
@@ -61,6 +63,7 @@ If `/input/case.json` does not exist, omit `--case`. The command writes:
 - `/app/output/audit/row_quality_<dataset_id>.csv` — row-level missing/invalid/duplicate/outlier flags.
 - `/app/output/figures/*.png` and `*.svg` when plotting is available — descriptive figures only.
 - `/app/output/run.log` — settings, input hashes and completed actions.
+- `/app/output/pipeline_manifest.json` — stage-by-stage checkpoint/receipt chain with durations, return codes and actual output hashes; `/app/work/pipeline_state.json` is the resumable ledger.
 
 Read the JSON summary printed to stdout, then **actually open** `result.json` and `report.md`. In `result.json`, dataset-level evidence is under `datasets[*]`; primary found effects are under `primary_results`; inferential objects are in both `datasets[*].results` and top-level `results`. `derived_columns` records every bin/ratio/expression applied. When an `output_contract` is present, common unambiguous required names (for example `n_rows`, `variables`, `key_findings`, `assumptions`, `outputs`, `cleaned_data`, `report_path`, `p_value`, `effect_size`, `confidence_interval`) are also mapped to the top level automatically and listed in `contract_validation.auto_mapped_fields`; `contract_validation.valid` and `output_contract.needs_agent_mapping` say what still needs review.
 
