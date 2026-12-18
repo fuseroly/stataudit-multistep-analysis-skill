@@ -1,0 +1,6 @@
+{
+  "_comment": "INTERFACE EXAMPLE ONLY; zeros are placeholders, not scientific results. Replace with a mapping of actual output_contract keys to values computed from result.json.",
+  "primary_p_value": 0.0,
+  "cleaned_rows": 0,
+  "answer_summary": "EXAMPLE ONLY: one computed result with its estimate, uncertainty and limitation."
+}
